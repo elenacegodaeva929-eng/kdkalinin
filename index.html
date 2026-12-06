@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Алексей Калинин — ведущий мероприятий, Калининград</title>
+<meta name="description" content="Алексей Калинин — ведущий частных, корпоративных и деловых событий. Калининград и выезды. Более 500 мероприятий за 8 лет.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;700&family=Golos+Text:wght@400;500;600;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#F2EFE9;
+  --paper-2:#FFFFFF;
+  --ink:#0E0E0E;
+  --ink-2:#1A1A1A;
+  --muted:#6A6862;
+  --line:#D9D4CA;
+  --line-dark:#2B2B2B;
+  --on-dark:#F2EFE9;
+  --focus:#2F6FA8;
+  --sp-1:4px; --sp-2:8px; --sp-3:16px; --sp-4:24px; --sp-6:32px;
+  --sp-8:48px; --sp-12:64px; --sp-16:96px; --sp-24:144px;
+  --r-pill:999px; --r-lg:20px;
+  --display:"Unbounded","Golos Text",system-ui,sans-serif;
+  --sans:"Golos Text","Helvetica Neue",Arial,sans-serif;
+  --wrap:1240px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--paper);color:var(--ink);
+  font-family:var(--sans);font-size:17px;line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;display:block}
+a{color:inherit}
+.wrap{width:100%;max-width:var(--wrap);margin:0 auto;padding:0 var(--sp-4)}
+@media(min-width:900px){.wrap{padding:0 var(--sp-12)}}
+
+/* ---------- служебное ---------- */
+.label{
+  font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--muted);margin:0 0 var(--sp-4);
+}
+.label .n{color:var(--ink)}
+.dark .label{color:#8E8C86}
+.dark .label .n{color:var(--on-dark)}
+h2{
+  font-family:var(--sans);font-weight:600;font-size:clamp(28px,4.2vw,44px);
+  line-height:1.1;letter-spacing:-.02em;margin:0 0 var(--sp-6);
+}
+h3{font-size:20px;font-weight:600;line-height:1.3;margin:0 0 var(--sp-2);letter-spacing:-.01em}
+p{margin:0 0 var(--sp-3);max-width:66ch}
+section{padding:var(--sp-16) 0}
+@media(min-width:900px){section{padding:var(--sp-24) 0}}
+.rule{height:1px;background:var(--line);border:0;margin:0}
+
+/* ---------- кнопки ---------- */
+.btn{
+  display:inline-flex;align-items:center;gap:var(--sp-2);min-height:52px;
+  padding:0 30px;border-radius:var(--r-pill);border:1px solid transparent;
+  font-size:16px;font-weight:500;text-decoration:none;cursor:pointer;
+  transition:background-color .2s ease,color .2s ease,border-color .2s ease;
+}
+.btn-primary{background:var(--ink);color:var(--on-dark)}
+.btn-primary:hover{background:var(--ink-2)}
+.btn-ghost{border-color:var(--line);color:var(--ink)}
+.btn-ghost:hover{border-color:var(--ink)}
+.dark .btn-primary{background:var(--on-dark);color:var(--ink)}
+.dark .btn-ghost{border-color:var(--line-dark);color:var(--on-dark)}
+.dark .btn-ghost:hover{border-color:var(--on-dark)}
+.btn:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var(--focus);outline-offset:3px}
+
+/* ---------- шапка ---------- */
+header.site{
+  position:sticky;top:0;z-index:50;background:rgba(242,239,233,.92);
+  backdrop-filter:saturate(1.2) blur(8px);border-bottom:1px solid var(--line);
+}
+.site-inner{display:flex;align-items:center;gap:var(--sp-6);height:72px}
+.mark{
+  font-family:var(--display);font-weight:700;font-size:22px;letter-spacing:-.06em;
+  text-decoration:none;line-height:1;
+}
+.site nav{display:none;gap:var(--sp-6);margin-left:auto;font-size:15px}
+.site nav a{text-decoration:none;color:var(--muted);transition:color .2s}
+.site nav a:hover{color:var(--ink)}
+.site .btn{margin-left:auto;min-height:44px;padding:0 22px;font-size:15px}
+@media(min-width:1000px){
+  .site nav{display:flex}
+  .site .btn{margin-left:0}
+}
+
+/* ---------- первый экран ---------- */
+.hero{padding:var(--sp-12) 0 0}
+.hero-grid{display:grid;gap:var(--sp-8)}
+@media(min-width:1000px){
+  .hero-grid{grid-template-columns:1fr 440px;gap:var(--sp-12);align-items:end}
+}
+.hero h1{
+  font-family:var(--display);font-weight:700;
+  font-size:clamp(44px,8.5vw,104px);line-height:.92;letter-spacing:-.045em;
+  margin:var(--sp-4) 0 var(--sp-6);text-transform:uppercase;
+}
+.hero .lead{font-size:clamp(17px,2vw,21px);line-height:1.5;color:var(--ink);max-width:28ch}
+.hero .cta-row{display:flex;flex-wrap:wrap;gap:var(--sp-3);margin-top:var(--sp-8)}
+.facts{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:var(--sp-4);
+  margin-top:var(--sp-12);padding-top:var(--sp-6);border-top:1px solid var(--line);
+}
+.facts .num{font-family:var(--display);font-weight:600;font-size:clamp(26px,3.4vw,38px);line-height:1;letter-spacing:-.04em}
+.facts .cap{font-size:13px;color:var(--muted);margin-top:var(--sp-2);line-height:1.35}
+
+/* ---------- слоты под фото ---------- */
+.ph{
+  position:relative;background:#E4E0D8;border:1px solid var(--line);
+  display:flex;align-items:center;justify-content:center;text-align:center;
+  color:var(--muted);font-size:12px;letter-spacing:.1em;text-transform:uppercase;
+  padding:var(--sp-4);overflow:hidden;
+}
+.ph span{max-width:22ch;line-height:1.5}
+.ph.dark-ph{background:#1E1E1E;border-color:var(--line-dark);color:#8E8C86}
+.ph-portrait{aspect-ratio:3/4}
+.ph-tall{aspect-ratio:2/3}
+.ph-wide{aspect-ratio:16/9}
+.ph-square{aspect-ratio:1/1}
+
+/* ---------- цитата ---------- */
+.statement{background:var(--ink);color:var(--on-dark)}
+.statement blockquote{
+  margin:0;font-family:var(--sans);font-weight:500;
+  font-size:clamp(24px,4vw,46px);line-height:1.18;letter-spacing:-.025em;max-width:20ch;
+}
+.statement .who{margin-top:var(--sp-6);font-size:14px;color:#8E8C86;letter-spacing:.04em}
+
+/* ---------- сетки ---------- */
+.cols{display:grid;gap:var(--sp-8)}
+@media(min-width:900px){.cols-2{grid-template-columns:1fr 1fr}.cols-3{grid-template-columns:repeat(3,1fr)}}
+.trait{border-top:1px solid var(--line);padding-top:var(--sp-4)}
+.dark .trait{border-color:var(--line-dark)}
+.trait p{color:var(--muted);margin:0}
+
+.nope{list-style:none;padding:0;margin:0;display:grid;gap:var(--sp-3)}
+.nope li{display:flex;gap:var(--sp-3);align-items:flex-start;font-size:17px}
+.nope li::before{
+  content:"";flex:0 0 18px;height:18px;margin-top:5px;border-radius:50%;
+  border:1px solid currentColor;opacity:.45;
+  background:linear-gradient(to bottom right,transparent calc(50% - 1px),currentColor calc(50% - 1px),currentColor calc(50% + 1px),transparent calc(50% + 1px));
+}
+
+/* ---------- форматы ---------- */
+.formats{display:grid;gap:0;border-top:1px solid var(--line)}
+.format{
+  display:grid;gap:var(--sp-2);padding:var(--sp-6) 0;border-bottom:1px solid var(--line);
+}
+@media(min-width:800px){
+  .format{grid-template-columns:48px 1fr 1.2fr;gap:var(--sp-6);align-items:baseline}
+}
+.format .idx{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+.format h3{margin:0}
+.format p{margin:0;color:var(--muted);font-size:16px}
+
+/* ---------- цены ---------- */
+.price-list{border-top:1px solid var(--line)}
+.price{
+  display:grid;gap:var(--sp-2);padding:var(--sp-6) 0;border-bottom:1px solid var(--line);
+}
+@media(min-width:800px){
+  .price{grid-template-columns:1fr 1.1fr auto;gap:var(--sp-6);align-items:baseline}
+}
+.price .what{font-size:20px;font-weight:600;letter-spacing:-.01em}
+.price .incl{color:var(--muted);font-size:16px}
+.price .sum{
+  font-family:var(--display);font-weight:600;font-size:clamp(22px,2.6vw,30px);
+  letter-spacing:-.03em;white-space:nowrap;
+}
+.price .sum small{display:block;font-family:var(--sans);font-weight:400;font-size:13px;letter-spacing:0;color:var(--muted);margin-top:4px}
+.terms{display:grid;gap:var(--sp-4);margin-top:var(--sp-8)}
+@media(min-width:800px){.terms{grid-template-columns:repeat(2,1fr);gap:var(--sp-8)}}
+.term{font-size:16px}
+.term b{display:block;font-weight:600;margin-bottom:var(--sp-1)}
+.term span{color:var(--muted)}
+
+/* ---------- опыт ---------- */
+.clients{columns:2;column-gap:var(--sp-8);font-size:16px;color:var(--muted)}
+@media(min-width:900px){.clients{columns:3}}
+.clients li{break-inside:avoid;margin-bottom:var(--sp-2);list-style:none}
+.clients{padding:0;margin:0}
+
+/* ---------- процесс ---------- */
+.steps{counter-reset:s;border-top:1px solid var(--line-dark)}
+.step{
+  counter-increment:s;display:grid;gap:var(--sp-2);
+  padding:var(--sp-6) 0;border-bottom:1px solid var(--line-dark);
+}
+@media(min-width:800px){.step{grid-template-columns:64px 1fr 1.3fr;gap:var(--sp-6);align-items:baseline}}
+.step::before{content:"0" counter(s);font-family:var(--display);font-size:15px;color:#8E8C86}
+.step h3{margin:0}
+.step p{margin:0;color:#A3A09A;font-size:16px}
+
+/* ---------- галерея ---------- */
+.gal{display:grid;gap:var(--sp-3);grid-template-columns:repeat(2,1fr)}
+@media(min-width:900px){.gal{grid-template-columns:repeat(4,1fr);gap:var(--sp-4)}}
+.gal .big{grid-column:span 2;grid-row:span 2}
+
+/* ---------- FAQ ---------- */
+.faq{border-top:1px solid var(--line)}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{
+  list-style:none;cursor:pointer;padding:var(--sp-6) 0;
+  font-size:19px;font-weight:500;letter-spacing:-.01em;
+  display:flex;justify-content:space-between;gap:var(--sp-4);align-items:center;
+}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-size:24px;color:var(--muted);line-height:1}
+.faq details[open] summary::after{content:"–"}
+.faq .answer{padding:0 0 var(--sp-6);color:var(--muted);max-width:68ch}
+
+/* ---------- контакты ---------- */
+.contact{background:var(--ink);color:var(--on-dark)}
+.contact h2{font-size:clamp(30px,5vw,56px);letter-spacing:-.03em;max-width:16ch}
+.contact-grid{display:grid;gap:var(--sp-8)}
+@media(min-width:900px){.contact-grid{grid-template-columns:1fr 420px;gap:var(--sp-16)}}
+.ways{display:grid;gap:var(--sp-3);margin-top:var(--sp-8)}
+.way{
+  display:flex;justify-content:space-between;gap:var(--sp-4);align-items:center;
+  padding:var(--sp-4) 0;border-bottom:1px solid var(--line-dark);
+  text-decoration:none;font-size:18px;transition:opacity .2s;
+}
+.way:hover{opacity:.65}
+.way .k{color:#8E8C86;font-size:14px;letter-spacing:.06em;text-transform:uppercase}
+form .field{display:grid;gap:var(--sp-2);margin-bottom:var(--sp-4)}
+form label{font-size:14px;color:#A3A09A}
+form input,form textarea{
+  width:100%;background:transparent;border:1px solid var(--line-dark);border-radius:6px;
+  color:var(--on-dark);font:inherit;font-size:16px;padding:14px 16px;
+}
+form input:focus,form textarea:focus{outline:2px solid var(--focus);outline-offset:2px;border-color:transparent}
+form .note{font-size:13px;color:#8E8C86;margin-top:var(--sp-3)}
+
+/* ---------- подвал ---------- */
+footer.site{background:var(--ink);color:#8E8C86;padding:var(--sp-12) 0 var(--sp-8);border-top:1px solid var(--line-dark)}
+.foot{display:grid;gap:var(--sp-6)}
+@media(min-width:900px){.foot{grid-template-columns:1fr 1fr 1fr;gap:var(--sp-8)}}
+.foot a{color:#8E8C86;text-decoration:none}
+.foot a:hover{color:var(--on-dark)}
+.foot .big-mark{
+  font-family:var(--display);font-weight:700;font-size:clamp(56px,13vw,150px);
+  letter-spacing:-.06em;color:var(--line-dark);line-height:.8;margin-top:var(--sp-12);
+  text-transform:uppercase;
+}
+.legal{font-size:13px;line-height:1.6;margin-top:var(--sp-8);color:#6E6C66}
+
+/* ---------- заметки для Лены ---------- */
+.devnote{
+  font-family:var(--sans);font-size:12px;line-height:1.5;letter-spacing:.02em;
+  color:#8A5A1E;background:#FBF1DF;border:1px dashed #D9B36A;border-radius:6px;
+  padding:10px 14px;margin:var(--sp-4) 0 0;max-width:72ch;
+}
+.dark .devnote{background:#2A2114;border-color:#6B5324;color:#C9A86A}
+
+@media (prefers-reduced-motion: reduce){
+  *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap site-inner">
+    <a class="mark" href="#top" aria-label="Алексей Калинин, на главную">АК</a>
+    <nav aria-label="Основное меню">
+      <a href="#approach">Подход</a>
+      <a href="#formats">Форматы</a>
+      <a href="#prices">Цены</a>
+      <a href="#work">Опыт</a>
+      <a href="#process">Как работаем</a>
+      <a href="#faq">Вопросы</a>
+    </nav>
+    <a class="btn btn-primary" href="https://t.me/alexeykalinin039">Написать в Telegram</a>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- ПЕРВЫЙ ЭКРАН -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="label"><span class="n">Калининград</span> · выезды по России</p>
+        <h1>Алексей<br>Калинин</h1>
+        <p class="lead">Ведущий частных, корпоративных и деловых событий. Восьмой год делаю так, чтобы главным героем вечера были вы, а не ведущий.</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="https://t.me/alexeykalinin039">Написать в Telegram</a>
+          <a class="btn btn-ghost" href="#prices">Посмотреть цены</a>
+        </div>
+        <div class="facts">
+          <div><div class="num">8-й год</div><div class="cap">в профессии</div></div>
+          <div><div class="num">500+</div><div class="cap">проведённых мероприятий</div></div>
+          <div><div class="num">1000+</div><div class="cap">гостей на самом крупном</div></div>
+        </div>
+      </div>
+      <div class="ph ph-tall"><span>Вертикальный портрет, ч/б, студия</span></div>
+    </div>
+    <div class="wrap">
+      <p class="devnote">Лена: сюда просится один из студийных ч/б кадров (IMG_9170–IMG_9198). Нужен кадр в полный рост или по пояс, с воздухом сверху, чтобы имя не наезжало на лицо.</p>
+    </div>
+  </section>
+
+  <!-- ГЛАВНОЕ ВЫСКАЗЫВАНИЕ -->
+  <section class="statement dark">
+    <div class="wrap">
+      <p class="label"><span class="n">01</span> / Главное</p>
+      <blockquote>Я не тяну одеяло на себя.</blockquote>
+      <p class="who">Это и есть вся разница между ведущим и тамадой</p>
+    </div>
+  </section>
+
+  <!-- ПОДХОД -->
+  <section id="approach">
+    <div class="wrap">
+      <p class="label"><span class="n">02</span> / Подход</p>
+      <h2>Три вещи, на которых держится работа</h2>
+      <div class="cols cols-3" style="margin-top:var(--sp-12)">
+        <div class="trait">
+          <h3>Лёгкость</h3>
+          <p>Со мной правда легко. Я гибкий и перестраиваюсь по ходу вечера.</p>
+        </div>
+        <div class="trait">
+          <h3>Комфорт</h3>
+          <p>Не будет такого, что гости и хозяева вечера за что-то переживают.</p>
+        </div>
+        <div class="trait">
+          <h3>Уважение</h3>
+          <p>К себе, к заказчикам, к людям в зале. Без исключений.</p>
+        </div>
+      </div>
+
+      <div class="cols cols-2" style="margin-top:var(--sp-24)">
+        <div>
+          <h2 style="font-size:clamp(24px,3vw,34px)">Чего на моих мероприятиях не бывает</h2>
+          <ul class="nope">
+            <li>Пошлости</li>
+            <li>Дурацких конкурсов</li>
+            <li>Разговоров о политике</li>
+            <li>Бестактного общения с гостями</li>
+            <li>Ведущего за одним столом с гостями</li>
+            <li>Мата и неопрятного вида</li>
+          </ul>
+          <p style="margin-top:var(--sp-6);color:var(--muted)">Могу быть серьёзным при выступлении с первыми лицами и в доску своим на вечеринке. Всё остальное подстраивается под вас: презентации, интерактивы, сценарий.</p>
+        </div>
+        <div class="ph ph-portrait"><span>Рабочий кадр: с микрофоном, в движении</span></div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="rule">
+
+  <!-- ФОРМАТЫ -->
+  <section id="formats">
+    <div class="wrap">
+      <p class="label"><span class="n">03</span> / Форматы</p>
+      <h2>Что я веду</h2>
+      <div class="formats">
+        <div class="format"><div class="idx">01</div><h3>Свадьбы</h3><p>Велком, церемония и банкет. Сейчас это основное направление.</p></div>
+        <div class="format"><div class="idx">02</div><h3>Корпоративы</h3><p>От камерных отделов до тысячных залов. Тойота, Газпром, DNS, SPAR, VICI и другие.</p></div>
+        <div class="format"><div class="idx">03</div><h3>Деловые события и MICE</h3><p>Конференции, гала-ужины, открытия, модерация. Направление, в которое хочу уходить глубже.</p></div>
+        <div class="format"><div class="idx">04</div><h3>Частные события</h3><p>Дни рождения, юбилеи, вечеринки. Часть проектов под NDA.</p></div>
+        <div class="format"><div class="idx">05</div><h3>Городские мероприятия</h3><p>Масленица, День города, фестивали, открытия ЖК. Опыт работы на 1000+ человек.</p></div>
+        <div class="format"><div class="idx">06</div><h3>Прямые эфиры и показы</h3><p>Модельные показы Karl Lagerfeld и Coccinelle, эфиры, образовательные встречи со звёздами.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ЦЕНЫ -->
+  <section id="prices" style="background:var(--paper-2)">
+    <div class="wrap">
+      <p class="label"><span class="n">04</span> / Стоимость</p>
+      <h2>Цены без «уточняйте в личных сообщениях»</h2>
+      <div class="price-list">
+        <div class="price">
+          <div class="what">Свадьба</div>
+          <div class="incl">Велком, выездная церемония и до 5 часов банкета</div>
+          <div class="sum">140 000 ₽<small>август — 150 000 ₽</small></div>
+        </div>
+        <div class="price">
+          <div class="what">Корпоратив</div>
+          <div class="incl">Велком и до 5 часов банкетной части</div>
+          <div class="sum">140 000 ₽</div>
+        </div>
+        <div class="price">
+          <div class="what">Выпускной вечер</div>
+          <div class="incl">Велком и до 5 часов банкетной части</div>
+          <div class="sum">140 000 ₽</div>
+        </div>
+        <div class="price">
+          <div class="what">Другие проекты</div>
+          <div class="incl">Конференции, открытия, модерация, эфиры</div>
+          <div class="sum">20 000 ₽<small>за час</small></div>
+        </div>
+      </div>
+
+      <div class="terms">
+        <div class="term"><b>Выездная регистрация</b><span>Входит в работу ведущего, отдельно не считается.</span></div>
+        <div class="term"><b>Доплата</b><span>Только за часы переработки сверх согласованных.</span></div>
+        <div class="term"><b>Репетиции и съёмки</b><span>Обсуждаются индивидуально под задачу.</span></div>
+        <div class="term"><b>Выезд в другой город</b><span>Билеты туда и обратно плюс проживание.</span></div>
+        <div class="term"><b>Бронь даты</b><span>Предоплата 25 процентов, дата фиксируется после предоплаты и подписания договора.</span></div>
+        <div class="term"><b>Возврат</b><span>Предоплата невозвратная. Все условия прописаны в договоре.</span></div>
+      </div>
+      <p class="devnote">Лена: про невозвратную предоплату стоит спросить Лёшу ещё раз. Формулировка юридически спорная, в договоре наверняка сложнее, и на сайте лучше дать мягче или увести в договор.</p>
+    </div>
+  </section>
+
+  <!-- ОПЫТ -->
+  <section id="work" class="statement dark">
+    <div class="wrap">
+      <p class="label"><span class="n">05</span> / Опыт</p>
+      <h2 style="max-width:18ch">Более 500 мероприятий за восемь лет</h2>
+      <div class="cols cols-2" style="margin-top:var(--sp-12)">
+        <div>
+          <h3 style="margin-bottom:var(--sp-4)">Компании и проекты</h3>
+          <ul class="clients">
+            <li>Газпром</li><li>СБЕР БИЗНЕС ФЕСТ</li><li>Тойота</li><li>DNS</li>
+            <li>SPAR</li><li>КРИОГАЗ</li><li>VICI</li><li>Мегаполис</li>
+            <li>Бутыль и Wine Market</li><li>Port-o-Coffee</li><li>Табаско</li>
+            <li>XS Игрушки</li><li>Sole Fresh</li><li>Русская Медиа Группа</li>
+            <li>ЖК «Включи» и ЖК «АЕРО»</li><li>Karl Lagerfeld</li><li>Coccinelle</li>
+          </ul>
+        </div>
+        <div>
+          <h3 style="margin-bottom:var(--sp-4)">Отдельной строкой</h3>
+          <ul class="nope" style="gap:var(--sp-2)">
+            <li>Модератор образовательных встреч с Ильёй Авербухом и Натальей Гасанхановой</li>
+            <li>Регата для Русской Медиа Группы</li>
+            <li>Выпускные медицинских учреждений на 1000+ человек</li>
+            <li>Школа ведущих в Южно-Сахалинске</li>
+            <li>Участник Голосящего КиВиНа 2016</li>
+            <li>Резидент Shalyapin Music Hall и Royale Village в Крыму</li>
+          </ul>
+          <p class="devnote">Лена: галочки-крестики тут заменить на нейтральный маркер, стили разведём. И проверить у Лёши, какие бренды точно можно называть открыто.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ВИДЕО -->
+  <section>
+    <div class="wrap">
+      <p class="label"><span class="n">06</span> / Видео</p>
+      <h2>Как это выглядит вживую</h2>
+      <div class="ph ph-wide" style="margin-top:var(--sp-8)"><span>Промо-ролик, 16:9</span></div>
+      <div class="cols cols-3" style="margin-top:var(--sp-4);gap:var(--sp-4)">
+        <div class="ph ph-wide"><span>Свадьба</span></div>
+        <div class="ph ph-wide"><span>Корпоратив</span></div>
+        <div class="ph ph-wide"><span>Городское событие</span></div>
+      </div>
+      <p class="devnote">Лена: в папке Video на Диске есть ролики. Нужны названия событий и формат к каждому, иначе карточки будут безымянными. Вертикальные рилсы сюда не встанут, под них делаем отдельную ленту 9:16 или режем.</p>
+    </div>
+  </section>
+
+  <!-- ФОТО -->
+  <section style="background:var(--paper-2)">
+    <div class="wrap">
+      <p class="label"><span class="n">07</span> / Фотографии</p>
+      <h2>В моменте</h2>
+      <div class="gal" style="margin-top:var(--sp-8)">
+        <div class="ph ph-square big"><span>Крупный кадр: он в работе</span></div>
+        <div class="ph ph-square"><span>Реакция зала</span></div>
+        <div class="ph ph-square"><span>Площадка, общий план</span></div>
+        <div class="ph ph-square"><span>Деталь</span></div>
+        <div class="ph ph-square"><span>Портрет, ч/б</span></div>
+      </div>
+      <p class="devnote">Лена: цветные репортажные и ч/б студийные кадры нельзя мешать в одной сетке, разваливается. Предлагаю ч/б студию отдать в первый экран и подвал, а в галерее оставить только репортаж, слегка приглушив цвет единым пресетом.</p>
+    </div>
+  </section>
+
+  <!-- ПРОЦЕСС -->
+  <section id="process" class="statement dark">
+    <div class="wrap">
+      <p class="label"><span class="n">08</span> / Как проходит работа</p>
+      <h2>От сообщения до вечера</h2>
+      <div class="steps" style="margin-top:var(--sp-12)">
+        <div class="step"><h3>Заявка</h3><p>Вы пишете в мессенджер, я задаю базовые вопросы, чтобы понять задачу.</p></div>
+        <div class="step"><h3>Бронь</h3><p>Предоплата 25 процентов и договор. С этого момента дата ваша.</p></div>
+        <div class="step"><h3>Встреча-знакомство</h3><p>Обсуждаем детали вечера и выстраиваем коммуникацию.</p></div>
+        <div class="step"><h3>Общий чат</h3><p>Присылаю анкету, вы потихоньку собираете референсы и вайб вечера.</p></div>
+        <div class="step"><h3>Сценарий</h3><p>Собираю концепцию под вас: тайминг, интерактивы, презентации.</p></div>
+        <div class="step"><h3>Финальная встреча</h3><p>По необходимости, лично или в зуме.</p></div>
+        <div class="step"><h3>Событие</h3><p>Встречаемся на площадке.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- КОМАНДА -->
+  <section>
+    <div class="wrap">
+      <p class="label"><span class="n">09</span> / Команда и площадки</p>
+      <h2 style="max-width:20ch">Я один, но со мной лучшая команда</h2>
+      <div class="cols cols-3" style="margin-top:var(--sp-12)">
+        <div class="trait">
+          <h3>Диджей</h3>
+          <p>Pulao. Работаем в связке, музыку на вечере можно закрыть сразу.</p>
+        </div>
+        <div class="trait">
+          <h3>Техника и координация</h3>
+          <p>Компании-партнёры по техническому обеспечению и пул координаторов.</p>
+        </div>
+        <div class="trait">
+          <h3>Агентства</h3>
+          <p>Chat MICE, Appolonov Studio, Art de Vivre, Фабрика, Buldakova Event, Grand Wedding, Granat, Weiss Wedding, SEREBRO, Weddwork.</p>
+        </div>
+      </div>
+      <div style="margin-top:var(--sp-12);border-top:1px solid var(--line);padding-top:var(--sp-6)">
+        <h3>Площадки</h3>
+        <p style="color:var(--muted);max-width:none">Zarya, Усадьба, Романовски, ресторан Hoffman, Viking Good, Чайковский, Dolce Vita, Резиденция Королей, Лес на косе, Альтримо и практически все площадки Калининграда.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" style="background:var(--paper-2)">
+    <div class="wrap">
+      <p class="label"><span class="n">10</span> / Вопросы</p>
+      <h2>Что спрашивают чаще всего</h2>
+      <div class="faq" style="margin-top:var(--sp-8)">
+        <details>
+          <summary>Как забронировать дату?</summary>
+          <div class="answer">Пишете в телеграм, обсуждаем задачу, вносите предоплату 25 процентов и подписываем договор. До этого момента дата считается свободной.</div>
+        </details>
+        <details>
+          <summary>Входит ли выездная регистрация в стоимость?</summary>
+          <div class="answer">Да, церемония входит в работу ведущего и отдельно не оплачивается.</div>
+        </details>
+        <details>
+          <summary>Что будет, если вечер затянется?</summary>
+          <div class="answer">В стоимость входит до пяти часов банкетной части. Всё, что сверх, считается как переработка по часам, и об этом мы договариваемся заранее, а не в два часа ночи.</div>
+        </details>
+        <details>
+          <summary>Будут ли конкурсы?</summary>
+          <div class="answer">Дурацких конкурсов не будет. Интерактивы собираются под конкретную компанию гостей, а не берутся из общего списка.</div>
+        </details>
+        <details>
+          <summary>Нужно ли отдельно искать диджея?</summary>
+          <div class="answer">Не обязательно. Я работаю в связке с диджеем и могу собрать всю команду: техническое обеспечение, координаторов, площадку.</div>
+        </details>
+        <details>
+          <summary>Выезжаете ли вы в другие города?</summary>
+          <div class="answer">Да. Уже работал в Москве, Петербурге, Крыму и на Сахалине. К гонорару добавляются билеты и проживание.</div>
+        </details>
+      </div>
+      <p class="devnote">Лена: это черновые ответы, собранные из анкеты Лёши. Он обещал прислать реальные вопросы из переписки, после этого блок переписываем его словами.</p>
+    </div>
+  </section>
+
+  <!-- КОНТАКТЫ -->
+  <section class="contact dark" id="contact">
+    <div class="wrap">
+      <p class="label"><span class="n">11</span> / Контакты</p>
+      <div class="contact-grid">
+        <div>
+          <h2>Расскажите про ваше событие</h2>
+          <p style="color:#A3A09A">Отвечаю в мессенджерах, обычно в течение дня. Сразу уточню несколько базовых вопросов, чтобы понять задачу и назвать точную стоимость.</p>
+          <div class="ways">
+            <a class="way" href="https://t.me/alexeykalinin039"><span>Telegram</span><span class="k">@alexeykalinin039</span></a>
+            <a class="way" href="tel:+79118621039"><span>+7 911 862-10-39</span><span class="k">Телефон, WhatsApp, MAX</span></a>
+            <a class="way" href="mailto:alex.kalinin039@gmail.com"><span>alex.kalinin039@gmail.com</span><span class="k">Почта</span></a>
+            <a class="way" href="https://instagram.com/iam_alexeykalinin"><span>iam_alexeykalinin</span><span class="k">Instagram, VK, YouTube, Rutube</span></a>
+          </div>
+        </div>
+        <div>
+          <form onsubmit="event.preventDefault();this.querySelector('.note').textContent='Это черновик: форму подключим к боту и таблице.'">
+            <div class="field">
+              <label for="n">Как вас зовут</label>
+              <input id="n" name="name" type="text" autocomplete="name">
+            </div>
+            <div class="field">
+              <label for="c">Телефон или телеграм</label>
+              <input id="c" name="contact" type="text">
+            </div>
+            <div class="field">
+              <label for="d">Дата и формат события</label>
+              <input id="d" name="date" type="text" placeholder="12 июля, свадьба на 80 человек">
+            </div>
+            <div class="field">
+              <label for="m">Что важно рассказать</label>
+              <textarea id="m" name="message" rows="3"></textarea>
+            </div>
+            <button class="btn btn-primary" type="submit" style="width:100%;justify-content:center">Отправить заявку</button>
+            <p class="note">Нажимая кнопку, вы соглашаетесь с политикой обработки персональных данных.</p>
+          </form>
+        </div>
+      </div>
+      <p class="devnote">Лена: в КП указана почта alexkalinin039@gmail.com, в анкете — alex.kalinin039@gmail.com. Нужно уточнить, какая рабочая. И форму вешаем на бота с таблицей, как он просил.</p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <a href="#top" style="color:var(--on-dark);text-decoration:none">Алексей Калинин</a><br>
+        Ведущий мероприятий<br>Калининград и выезды
+      </div>
+      <div>
+        <a href="#formats">Форматы</a><br>
+        <a href="#prices">Цены</a><br>
+        <a href="#process">Как проходит работа</a><br>
+        <a href="#faq">Вопросы</a>
+      </div>
+      <div>
+        <a href="https://t.me/alexeykalinin039">Telegram</a><br>
+        <a href="https://instagram.com/iam_alexeykalinin">Instagram</a><br>
+        <a href="https://vk.ru/iam_alexeykalinin">VK</a><br>
+        <a href="https://youtube.com/@iam_alexeykalinin">YouTube</a>
+      </div>
+    </div>
+    <div class="big-mark" aria-hidden="true">Сияй как Калинин</div>
+    <p class="legal">
+      ИП Калинин Алексей Владиславович · ИНН 390517897343<br>
+      <a href="#">Политика обработки персональных данных</a> · <a href="#">Публичная оферта</a><br>
+      © 2026
+    </p>
+  </div>
+</footer>
+
+</body>
+</html>
