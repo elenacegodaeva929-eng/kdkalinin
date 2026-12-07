@@ -61,9 +61,11 @@ section{padding:var(--sp-16) 0;position:relative}
 }
 
 /* ---------- живое зерно ---------- */
-.grain{
-  position:fixed;top:-150%;left:-150%;width:400%;height:400%;
-  z-index:5;pointer-events:none;opacity:.17;
+/* зерно только на ключевых блоках */
+.grainy{position:relative;isolation:isolate;overflow:hidden}
+.grainy::after{
+  content:"";position:absolute;top:-40%;left:-40%;width:180%;height:180%;
+  z-index:8;pointer-events:none;opacity:.17;
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.92' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3CfeComponentTransfer%3E%3CfeFuncA type='linear' slope='1.4'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)'/%3E%3C/svg%3E");
   animation:grain .9s steps(4) infinite;
   will-change:transform;
@@ -149,10 +151,8 @@ p{margin:0 0 var(--sp-3);max-width:64ch}
 .spot.on{opacity:1}
 
 .hero-figure{
-  position:absolute;right:2%;bottom:0;z-index:4;height:82vh;max-height:860px;
+  position:absolute;right:1%;bottom:-5%;z-index:4;height:96vh;max-height:1020px;
   pointer-events:none;display:none;
-  -webkit-mask-image:linear-gradient(to bottom, #000 86%, transparent 100%);
-  mask-image:linear-gradient(to bottom, #000 86%, transparent 100%);
   opacity:0;animation:figIn 1.2s var(--ease) .45s forwards;
 }
 .hero-figure::before{
@@ -180,11 +180,12 @@ p{margin:0 0 var(--sp-3);max-width:64ch}
 .hero h1 .l:nth-child(2) i{animation-delay:.12s}
 @keyframes riseIn{to{transform:translateY(0)}}
 .hero-foot{display:grid;gap:var(--sp-6);margin-top:var(--sp-10);opacity:0;animation:fadeUp .9s var(--ease) .55s forwards;position:relative;z-index:6}
-@media(min-width:900px){.hero-foot{grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:var(--sp-12);max-width:62%}}
+@media(min-width:900px){.hero-foot{max-width:56%;gap:var(--sp-8)}}
+@media(min-width:1400px){.hero-foot{max-width:60%}}
 @keyframes fadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
-.hero-lead{font-size:clamp(16px,1.5vw,19px);line-height:1.5;max-width:30ch;margin:0}
+.hero-lead{font-size:clamp(16px,1.5vw,19px);line-height:1.5;max-width:none;margin:0}
 .hero-cta{display:flex;gap:var(--sp-3);flex-wrap:wrap}
-.scroll-hint{margin-top:var(--sp-8);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);display:flex;align-items:center;gap:10px}
+.scroll-hint{margin-top:0;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);display:flex;align-items:center;gap:10px}
 .scroll-hint .ln{width:34px;height:1px;background:var(--muted);transform-origin:left;animation:pull 2.4s ease-in-out infinite}
 @keyframes pull{0%,100%{transform:scaleX(.3);opacity:.4}50%{transform:scaleX(1);opacity:1}}
 
@@ -383,13 +384,8 @@ footer.site{
 .f-glow{
   position:absolute;inset:0;pointer-events:none;
   background:
-    radial-gradient(85% 120% at 50% -10%, rgba(255,231,192,.13), transparent 58%),
-    linear-gradient(180deg, rgba(242,239,233,.055), rgba(242,239,233,0) 45%);
-}
-.f-noise{
-  position:absolute;top:-60%;left:-60%;width:220%;height:220%;opacity:.28;pointer-events:none;
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='m'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.92' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3CfeComponentTransfer%3E%3CfeFuncA type='linear' slope='1.4'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23m)'/%3E%3C/svg%3E");
-  animation:grain .75s steps(4) infinite;
+    radial-gradient(120% 90% at 18% 0%, rgba(255,231,192,.055), transparent 55%),
+    linear-gradient(180deg, rgba(242,239,233,.055), rgba(242,239,233,.012) 55%, rgba(242,239,233,0));
 }
 .f-inner{position:relative;z-index:1}
 .f-mark{
@@ -421,7 +417,6 @@ footer.site{
 </head>
 <body>
 <div class="spot" aria-hidden="true"></div>
-<div class="grain" aria-hidden="true"></div>
 <div class="ring" aria-hidden="true"></div>
 
 <div class="nav-shell">
@@ -443,7 +438,7 @@ footer.site{
 <main id="top">
 
   <!-- ПЕРВЫЙ ЭКРАН -->
-  <header class="hero" id="hero">
+  <header class="hero grainy" id="hero">
     <div class="hero-bg">
       <img src="img/hero-crowd.jpg" alt="Гости на танцполе в луче прожектора" fetchpriority="high">
     </div>
@@ -458,14 +453,12 @@ footer.site{
         <span class="l"><i>Калинин</i></span>
       </h1>
       <div class="hero-foot">
-        <div>
-          <p class="hero-lead">Частные, корпоративные и деловые события. Восьмой год делаю так, чтобы главным героем вечера были вы.</p>
-          <div class="scroll-hint"><span class="ln"></span> Листайте</div>
-        </div>
+        <p class="hero-lead">Частные, корпоративные и деловые события. Восьмой год делаю так, чтобы главным героем вечера были вы.</p>
         <div class="hero-cta">
           <a class="btn btn-primary" href="https://t.me/alexeykalinin039">Написать в Telegram <span class="dot"></span></a>
           <a class="btn btn-ghost" href="#prices">Цены</a>
         </div>
+        <div class="scroll-hint"><span class="ln"></span> Листайте</div>
       </div>
     </div>
   </header>
@@ -585,7 +578,7 @@ footer.site{
   </section>
 
   <!-- 04 ЦЕНЫ -->
-  <section id="prices" class="panel-r">
+  <section id="prices" class="panel-r grainy">
     <div class="wrap">
       <p class="label reveal"><span class="n">04</span> Стоимость</p>
       <h2 class="reveal">Прозрачные цены</h2>
@@ -714,7 +707,7 @@ footer.site{
   </section>
 
   <!-- 09 ПРОЦЕСС -->
-  <section id="process" class="panel">
+  <section id="process" class="panel grainy">
     <div class="wrap">
       <p class="label reveal"><span class="n">09</span> Как проходит работа</p>
       <h2 class="reveal">От сообщения до вечера</h2>
@@ -774,7 +767,7 @@ footer.site{
   </section>
 
   <!-- 12 КОНТАКТЫ -->
-  <section class="contact" id="contact">
+  <section class="contact grainy" id="contact">
     <div class="wrap">
       <p class="label reveal"><span class="n">12</span> Контакты</p>
       <div class="contact-grid">
@@ -805,9 +798,8 @@ footer.site{
 
 </main>
 
-<footer class="site">
+<footer class="site grainy">
   <div class="f-glow" aria-hidden="true"></div>
-  <div class="f-noise" aria-hidden="true"></div>
   <div class="wrap f-inner">
     <div class="f-mark" aria-hidden="true">АК</div>
     <div class="foot">
