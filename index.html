@@ -44,6 +44,18 @@ section{padding:var(--sp-16) 0;position:relative}
 .sub{margin-top:var(--sp-16)}
 @media(min-width:900px){.sub{margin-top:var(--sp-20)}}
 
+/* фото-подложка на выделенных блоках: размытое чб/песочное фото с мероприятия */
+.photo-bg{position:relative;isolation:isolate}
+.photo-bg::before{
+  content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
+  background-image:
+    radial-gradient(95% 75% at 50% 38%, rgba(11,11,13,.22), rgba(11,11,13,.6) 58%, rgba(11,11,13,.84) 100%),
+    linear-gradient(180deg, rgba(11,11,13,.6) 0%, rgba(11,11,13,.08) 24%, rgba(11,11,13,.14) 70%, rgba(11,11,13,.7) 100%),
+    var(--photo);
+  background-size:cover;background-position:center;background-repeat:no-repeat;
+}
+.photo-bg > .wrap{position:relative;z-index:1}
+
 /* выделенные блоки, чтобы не сливались в чёрном */
 .panel{
   background:
@@ -150,17 +162,19 @@ p{margin:0 0 var(--sp-3);max-width:64ch}
 }
 .spot.on{opacity:1}
 
+/* z-index 9: фигура поверх зерна, зерно на неё не ложится */
 .hero-figure{
-  position:absolute;right:1%;bottom:-5%;z-index:4;height:96vh;max-height:1020px;
+  position:absolute;right:0;bottom:-3%;z-index:9;
+  width:min(52vw,900px);
   pointer-events:none;display:none;
   opacity:0;animation:figIn 1.2s var(--ease) .45s forwards;
 }
 .hero-figure::before{
-  content:"";position:absolute;left:50%;top:14%;width:118%;height:86%;transform:translateX(-50%);
-  background:radial-gradient(60% 55% at 50% 45%, rgba(255,231,192,.17), rgba(255,231,192,.05) 45%, transparent 72%);
+  content:"";position:absolute;left:50%;top:6%;width:104%;height:92%;transform:translateX(-50%);
+  background:radial-gradient(58% 52% at 50% 46%, rgba(255,231,192,.17), rgba(255,231,192,.05) 45%, transparent 72%);
   filter:blur(26px);
 }
-.hero-figure img{position:relative;height:100%;width:auto;filter:contrast(1.1) brightness(1.06)}
+.hero-figure img{position:relative;width:100%;height:auto;display:block;filter:contrast(1.08) brightness(1.05)}
 @keyframes figIn{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
 @media(min-width:1000px){.hero-figure{display:block}}
 
@@ -172,7 +186,7 @@ p{margin:0 0 var(--sp-3);max-width:64ch}
 .hero .eyebrow span{opacity:.72;color:var(--paper)}
 .hero h1{
   font-family:var(--display);font-weight:600;
-  font-size:clamp(34px,9.2vw,124px);line-height:1.02;letter-spacing:.015em;
+  font-size:clamp(38px,10.5vw,124px);line-height:1.02;letter-spacing:.015em;
   margin:0;text-transform:uppercase;position:relative;z-index:1;
 }
 .hero h1 .l{display:block;overflow:hidden}
@@ -259,6 +273,7 @@ p{margin:0 0 var(--sp-3);max-width:64ch}
   .hoverable .format:hover p{max-height:90px;opacity:1;margin-top:10px}
 }
 @media(max-width:859px){
+  .formats-hint{display:none}
   .format{flex-wrap:wrap;padding:var(--sp-6) 0;border-radius:0}
   .format .thumb{width:88px}
   .format p{margin-top:8px;font-size:15px}
@@ -378,14 +393,14 @@ form .note{font-size:12px;color:var(--muted);margin-top:var(--sp-3)}
 
 /* ---------- единый подвал с зерном ---------- */
 footer.site{
-  position:relative;overflow:hidden;background:var(--void);color:var(--muted);
+  position:relative;overflow:hidden;background:#000;color:var(--muted);
   border-top:1px solid var(--line-2);padding:var(--sp-16) 0 var(--sp-8);
 }
 .f-glow{
   position:absolute;inset:0;pointer-events:none;
   background:
-    radial-gradient(120% 90% at 18% 0%, rgba(255,231,192,.055), transparent 55%),
-    linear-gradient(180deg, rgba(242,239,233,.055), rgba(242,239,233,.012) 55%, rgba(242,239,233,0));
+    radial-gradient(110% 80% at 50% 0%, rgba(255,231,192,.035), transparent 60%),
+    linear-gradient(180deg, rgba(11,11,13,.9), #000 60%);
 }
 .f-inner{position:relative;z-index:1}
 .f-mark{
@@ -523,7 +538,7 @@ footer.site{
     <div class="wrap">
       <p class="label reveal"><span class="n">03</span> Что я веду</p>
       <h2 class="reveal">Шесть форматов</h2>
-      <p class="lede reveal" data-d="1">Наведите на строку, чтобы увидеть кадр и описание.</p>
+      <p class="lede reveal formats-hint" data-d="1">Наведите на строку, чтобы увидеть кадр и описание.</p>
       <div class="formats">
         <div class="format reveal">
           <div class="idx">01</div>
@@ -578,7 +593,7 @@ footer.site{
   </section>
 
   <!-- 04 ЦЕНЫ -->
-  <section id="prices" class="panel-r grainy">
+  <section id="prices" class="panel-r grainy photo-bg" style="--photo:url('img/bg-prices.webp')">
     <div class="wrap">
       <p class="label reveal"><span class="n">04</span> Стоимость</p>
       <h2 class="reveal">Прозрачные цены</h2>
@@ -707,7 +722,7 @@ footer.site{
   </section>
 
   <!-- 09 ПРОЦЕСС -->
-  <section id="process" class="panel grainy">
+  <section id="process" class="panel grainy photo-bg" style="--photo:url('img/bg-process.webp')">
     <div class="wrap">
       <p class="label reveal"><span class="n">09</span> Как проходит работа</p>
       <h2 class="reveal">От сообщения до вечера</h2>
@@ -767,7 +782,7 @@ footer.site{
   </section>
 
   <!-- 12 КОНТАКТЫ -->
-  <section class="contact grainy" id="contact">
+  <section class="contact grainy photo-bg" id="contact" style="--photo:url('img/bg-contact.webp')">
     <div class="wrap">
       <p class="label reveal"><span class="n">12</span> Контакты</p>
       <div class="contact-grid">
