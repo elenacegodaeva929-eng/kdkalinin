@@ -145,6 +145,39 @@ p{margin:0 0 var(--sp-3);max-width:64ch}
 @media(min-width:1040px){.nav ul{display:flex}.nav .btn{margin-left:0}}
 @media(max-width:620px){.nav{margin:0 12px;padding-left:16px}.nav .btn{padding:0 16px;font-size:13px}}
 
+/* бургер и мобильное меню */
+.burger{
+  display:flex;flex-direction:column;justify-content:center;gap:5px;flex:0 0 auto;
+  width:42px;height:42px;margin-left:10px;padding:0 11px;border-radius:50%;
+  border:1px solid var(--line);background:transparent;cursor:pointer;
+  transition:border-color .25s var(--ease),background-color .25s var(--ease);
+}
+.burger:hover{border-color:var(--paper)}
+.burger span{display:block;height:1.5px;width:100%;background:var(--paper);border-radius:2px;transition:transform .3s var(--ease),opacity .25s}
+.burger[aria-expanded="true"] span:first-child{transform:translateY(3.2px) rotate(45deg)}
+.burger[aria-expanded="true"] span:last-child{transform:translateY(-3.2px) rotate(-45deg)}
+@media(min-width:1040px){.burger{display:none}}
+@media(max-width:1039px){.nav-tg{display:none}.burger{margin-left:auto}}
+
+.mob[hidden]{display:none}
+.mob{
+  pointer-events:auto;margin:10px auto 0;max-width:1120px;border-radius:22px;
+  background:#07080A;border:1px solid var(--line);box-shadow:0 22px 60px rgba(0,0,0,.6);
+  padding:var(--sp-4) var(--sp-4) var(--sp-4);
+  display:grid;gap:2px;
+  transform-origin:top center;animation:mobIn .28s var(--ease);
+}
+@keyframes mobIn{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+.mob a{
+  display:flex;align-items:center;min-height:48px;padding:0 12px;border-radius:12px;
+  text-decoration:none;color:var(--paper);font-size:17px;
+  transition:background-color .2s var(--ease);
+}
+.mob a:active{background:rgba(242,239,233,.07)}
+.mob .mob-tg{justify-content:center;margin-top:12px;min-height:52px;color:var(--void)}
+@media(max-width:620px){.mob{margin:10px 12px 0}}
+@media(min-width:1040px){.mob{display:none}}
+
 /* ---------- первый экран ---------- */
 .hero{min-height:100svh;padding:0;display:flex;align-items:flex-end;position:relative;overflow:hidden;background:#000}
 .hero-lead .since{color:var(--beam);letter-spacing:.04em;white-space:nowrap}
@@ -282,9 +315,21 @@ p{margin:0 0 var(--sp-3);max-width:64ch}
 }
 @media(max-width:859px){
   .formats-hint{display:none}
-  .format{flex-wrap:wrap;padding:var(--sp-6) 0;border-radius:0}
-  .format .thumb{width:88px}
-  .format p{margin-top:8px;font-size:15px}
+  .formats{border-top:0;display:grid;gap:12px}
+  .format{
+    display:grid;grid-template-columns:1fr;gap:0;align-items:stretch;
+    padding:0;border:1px solid var(--line-2);border-radius:18px;overflow:hidden;
+    background:rgba(242,239,233,.022);
+  }
+  .format:hover{background:rgba(242,239,233,.022)}
+  .format .thumb{width:100%;aspect-ratio:16/9;border-radius:0;order:1}
+  .format .thumb.ph{font-size:10px;letter-spacing:.1em}
+  .format .idx{
+    order:2;width:auto;padding:14px 16px 0;font-size:11px;letter-spacing:.16em;color:var(--beam);
+  }
+  .format .txt{order:3;padding:4px 16px 18px}
+  .format h3{font-size:19px;margin-bottom:6px}
+  .format p{margin:0;font-size:15px;line-height:1.5}
 }
 
 /* ---------- цены ---------- */
@@ -329,11 +374,32 @@ p{margin:0 0 var(--sp-3);max-width:64ch}
 .ach h3{font-size:18px;margin-bottom:6px}
 .ach p{margin:0;color:var(--muted);font-size:15px}
 
-/* ---------- отзывы: компактная галерея ---------- */
-.rev-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:var(--sp-8)}
-@media(min-width:560px){.rev-grid{grid-template-columns:repeat(3,1fr);gap:12px}}
-@media(min-width:900px){.rev-grid{grid-template-columns:repeat(4,1fr);gap:14px}}
-@media(min-width:1200px){.rev-grid{grid-template-columns:repeat(5,1fr)}}
+/* ---------- карусель со стрелками ---------- */
+.car{position:relative;margin-top:var(--sp-8)}
+.car-head{display:flex;align-items:center;justify-content:space-between;gap:var(--sp-4);margin-bottom:var(--sp-4)}
+.car-count{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.car-nav{display:flex;gap:10px}
+.car-btn{
+  width:44px;height:44px;border-radius:50%;flex:0 0 auto;
+  border:1px solid var(--line);background:transparent;color:var(--paper);cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+  transition:border-color .25s var(--ease),background-color .25s var(--ease),opacity .25s;
+}
+.car-btn:hover:not(:disabled){border-color:var(--paper);background:rgba(242,239,233,.07)}
+.car-btn:disabled{opacity:.3;cursor:default}
+.car-track{
+  display:grid;grid-auto-flow:column;gap:12px;
+  overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;
+  padding-bottom:4px;scrollbar-width:none;-ms-overflow-style:none;
+}
+.car-track::-webkit-scrollbar{display:none}
+.car-track > *{scroll-snap-align:start}
+@media(prefers-reduced-motion:reduce){.car-track{scroll-behavior:auto}}
+
+/* отзывы: 4 в кадре на десктопе */
+.car-rev .car-track{grid-auto-columns:calc((100% - 12px) / 1.6)}
+@media(min-width:560px){.car-rev .car-track{grid-auto-columns:calc((100% - 24px) / 2.4);gap:12px}}
+@media(min-width:900px){.car-rev .car-track{grid-auto-columns:calc((100% - 42px) / 4);gap:14px}}
 .rev{
   display:block;width:100%;padding:0;margin:0;cursor:pointer;font:inherit;color:inherit;text-align:left;
   border:1px solid var(--line-2);border-radius:14px;overflow:hidden;background:var(--ink-2);
@@ -379,6 +445,15 @@ p{margin:0 0 var(--sp-3);max-width:64ch}
   display:flex;align-items:center;justify-content:center;transition:border-color .2s}
 .lb-close:hover{border-color:var(--paper)}
 
+/* фотографии: сетка на десктопе, карусель на телефоне */
+@media(min-width:720px){
+  .car-photo .car-track{display:grid;grid-auto-flow:row;grid-template-columns:repeat(3,1fr);gap:var(--sp-4);overflow:visible}
+  .car-photo .car-head{display:none}
+}
+@media(max-width:719px){
+  .car-photo .car-track{grid-auto-columns:calc((100% - 12px) / 1.25)}
+}
+
 /* ---------- видео ---------- */
 .v-main{position:relative;border-radius:18px;overflow:hidden;margin-top:var(--sp-8);text-decoration:none}
 .v-main>span:first-child{position:absolute;top:20px;left:0;right:0;max-width:none;text-align:center}
@@ -406,6 +481,17 @@ p{margin:0 0 var(--sp-3);max-width:64ch}
 }
 .v-main .play{width:74px;height:74px}
 .vcard:hover .play,.v-main:hover .play{background:var(--paper);color:var(--void);border-color:var(--paper)}
+
+/* модалка с видео */
+.vm{
+  position:fixed;inset:0;z-index:96;display:none;align-items:center;justify-content:center;padding:var(--sp-4);
+  background:rgba(2,2,4,.95);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+  opacity:0;transition:opacity .35s var(--ease);
+}
+.vm.is-open{display:flex}
+.vm.is-shown{opacity:1}
+.vm-box{position:relative;width:min(94vw,1100px);aspect-ratio:16/9;border-radius:16px;overflow:hidden;background:#000;border:1px solid var(--line-2)}
+.vm-box iframe{width:100%;height:100%;border:0;display:block}
 
 /* ---------- процесс ---------- */
 .steps{display:grid;gap:14px;margin-top:var(--sp-8)}
@@ -476,8 +562,8 @@ footer.site{
 @media(min-width:900px){.f-top{grid-template-columns:minmax(200px,.9fr) 2fr;gap:var(--sp-16);align-items:start}}
 .f-brand{display:flex;flex-direction:column;gap:var(--sp-3)}
 .f-mark{
-  font-family:var(--display);font-weight:700;font-size:clamp(64px,8vw,122px);
-  letter-spacing:-.075em;line-height:.82;color:rgba(242,239,233,.14);
+  font-family:var(--display);font-weight:700;font-size:clamp(46px,5.5vw,84px);
+  letter-spacing:-.075em;line-height:.82;color:rgba(242,239,233,.16);
   text-align:left;margin:0;user-select:none;
 }
 .f-tag{margin:0;font-size:14px;line-height:1.7}
@@ -521,8 +607,21 @@ footer.site{
       <li><a href="#process">Как работаем</a></li>
       <li><a href="#faq">Вопросы</a></li>
     </ul>
-    <a class="btn btn-primary" href="https://t.me/alexeykalinin039">Telegram</a>
+    <a class="btn btn-primary nav-tg" href="https://t.me/alexeykalinin039">Telegram</a>
+    <button type="button" class="burger" id="burger" aria-label="Меню" aria-expanded="false" aria-controls="mobmenu">
+      <span></span><span></span>
+    </button>
   </nav>
+  <div class="mob" id="mobmenu" hidden>
+    <a href="#approach">Подход</a>
+    <a href="#formats">Форматы</a>
+    <a href="#prices">Цены</a>
+    <a href="#work">Опыт</a>
+    <a href="#reviews">Отзывы</a>
+    <a href="#process">Как работаем</a>
+    <a href="#faq">Вопросы</a>
+    <a class="btn btn-primary mob-tg" href="https://t.me/alexeykalinin039">Написать в Telegram <span class="dot"></span></a>
+  </div>
 </div>
 
 <main id="top">
@@ -762,7 +861,19 @@ footer.site{
       <p class="label reveal"><span class="n">06</span> Отзывы</p>
       <h2 class="reveal">Что пишут после события</h2>
       <p class="lede reveal" data-d="1">Скриншоты переписок без правок. Нажмите на любой, чтобы прочитать целиком.</p>
-      <div class="rev-grid">
+      <div class="car car-rev">
+        <div class="car-head">
+          <span class="car-count"><span data-count-cur>1</span> / 17</span>
+        <div class="car-nav">
+          <button type="button" class="car-btn" data-prev aria-label="Назад">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+          </button>
+          <button type="button" class="car-btn" data-next aria-label="Вперёд">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+          </button>
+        </div>
+        </div>
+        <div class="car-track">
         <button type="button" class="rev reveal" data-i="0" data-code="06-01" data-name="Имя" data-info="формат, месяц">
           <span class="frame ph"><span>06-01</span></span>
           <span class="cap"><b>Имя</b><span>формат, месяц</span></span>
@@ -831,6 +942,7 @@ footer.site{
           <span class="frame ph"><span>06-17</span></span>
           <span class="cap"><b>Имя</b><span>формат, месяц</span></span>
         </button>
+        </div>
       </div>
     </div>
   </section>
@@ -840,37 +952,36 @@ footer.site{
     <div class="wrap">
       <p class="label reveal"><span class="n">07</span> Видео</p>
       <h2 class="reveal">Как это выглядит вживую</h2>
-      <a class="v-main ph r-wide reveal" data-d="1" href="#" aria-label="Промо-ролик: смотреть">
+      <a class="v-main ph r-wide reveal" data-video="" data-d="1" href="#" aria-label="Промо-ролик: смотреть">
         <span>07-00 промо-ролик, 16:9</span>
         <span class="play"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></span>
       </a>
       <div class="v-grid">
-        <a class="vcard reveal" data-d="1" href="#" aria-label="Свадьба: смотреть видео">
+        <a class="vcard reveal" data-video="" data-d="1" href="#" aria-label="Свадьба: смотреть видео">
           <span class="frame ph"><span>07-01</span><span class="play"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></span></span>
-          <span class="cap">Свадьба<span>Полный ролик</span></span>
+          <span class="cap">Свадьба</span>
         </a>
-        <a class="vcard reveal" data-d="2" href="#" aria-label="Корпоратив: смотреть видео">
+        <a class="vcard reveal" data-video="" data-d="2" href="#" aria-label="Корпоратив: смотреть видео">
           <span class="frame ph"><span>07-02</span><span class="play"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></span></span>
-          <span class="cap">Корпоратив<span>Полный ролик</span></span>
+          <span class="cap">Корпоратив</span>
         </a>
-        <a class="vcard reveal" data-d="3" href="#" aria-label="Деловое событие: смотреть видео">
+        <a class="vcard reveal" data-video="" data-d="3" href="#" aria-label="Деловое событие: смотреть видео">
           <span class="frame ph"><span>07-03</span><span class="play"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></span></span>
-          <span class="cap">Деловое событие<span>Нарезка</span></span>
+          <span class="cap">Деловое событие</span>
         </a>
-        <a class="vcard reveal" data-d="1" href="#" aria-label="Выпускной: смотреть видео">
+        <a class="vcard reveal" data-video="" data-d="1" href="#" aria-label="Выпускной: смотреть видео">
           <span class="frame ph"><span>07-04</span><span class="play"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></span></span>
-          <span class="cap">Выпускной<span>Нарезка</span></span>
+          <span class="cap">Выпускной</span>
         </a>
-        <a class="vcard reveal" data-d="2" href="#" aria-label="Городское событие: смотреть видео">
+        <a class="vcard reveal" data-video="" data-d="2" href="#" aria-label="Городское событие: смотреть видео">
           <span class="frame ph"><span>07-05</span><span class="play"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></span></span>
-          <span class="cap">Городское событие<span>Нарезка</span></span>
+          <span class="cap">Городское событие</span>
         </a>
-        <a class="vcard reveal" data-d="3" href="#" aria-label="Показ и эфир: смотреть видео">
+        <a class="vcard reveal" data-video="" data-d="3" href="#" aria-label="Показ и эфир: смотреть видео">
           <span class="frame ph"><span>07-06</span><span class="play"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></span></span>
-          <span class="cap">Показ и эфир<span>Нарезка</span></span>
+          <span class="cap">Показ и эфир</span>
         </a>
       </div>
-      <p class="rev-note reveal">Все ролики открываются на YouTube в новой вкладке.</p>
     </div>
   </section>
 
@@ -879,10 +990,23 @@ footer.site{
     <div class="wrap">
       <p class="label reveal"><span class="n">08</span> Фотографии</p>
       <h2 class="reveal">В моменте</h2>
-      <div class="cols cols-3" style="gap:var(--sp-4);margin-top:var(--sp-8)">
-        <div class="ph r-portrait reveal" data-d="1"><span>08-01 вертикальный, 3:4</span></div>
-        <div class="ph r-portrait reveal" data-d="2"><span>08-02 вертикальный, 3:4</span></div>
-        <div class="ph r-portrait reveal" data-d="3"><span>08-03 вертикальный, 3:4</span></div>
+      <div class="car car-photo">
+        <div class="car-head">
+          <span class="car-count">Листайте</span>
+        <div class="car-nav">
+          <button type="button" class="car-btn" data-prev aria-label="Назад">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+          </button>
+          <button type="button" class="car-btn" data-next aria-label="Вперёд">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+          </button>
+        </div>
+        </div>
+        <div class="car-track">
+          <div class="ph r-portrait reveal" data-d="1" style="border-radius:16px"><span>08-01</span></div>
+          <div class="ph r-portrait reveal" data-d="2" style="border-radius:16px"><span>08-02</span></div>
+          <div class="ph r-portrait reveal" data-d="3" style="border-radius:16px"><span>08-03</span></div>
+        </div>
       </div>
     </div>
   </section>
@@ -1011,6 +1135,13 @@ footer.site{
   </div>
 </footer>
 
+<div class="vm" id="vmodal" role="dialog" aria-modal="true" aria-label="Видео" hidden>
+  <button type="button" class="lb-close" id="vmClose" aria-label="Закрыть">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg>
+  </button>
+  <div class="vm-box" id="vmBox"></div>
+</div>
+
 <div class="lb" id="lightbox" role="dialog" aria-modal="true" aria-label="Отзыв" hidden>
   <button type="button" class="lb-close" id="lbClose" aria-label="Закрыть">
     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg>
@@ -1137,6 +1268,104 @@ footer.site{
       else if(e.key === 'ArrowLeft') render(idx - 1);
       else if(e.key === 'ArrowRight') render(idx + 1);
     });
+  })();
+
+  /* карусели со стрелками */
+  document.querySelectorAll('.car').forEach(function(car){
+    var track = car.querySelector('.car-track');
+    var prev  = car.querySelector('[data-prev]');
+    var next  = car.querySelector('[data-next]');
+    var cur   = car.querySelector('[data-count-cur]');
+    if(!track || !prev || !next) return;
+    function step(){
+      var first = track.firstElementChild;
+      if(!first) return track.clientWidth;
+      var gap = parseFloat(getComputedStyle(track).columnGap || '0') || 0;
+      return first.getBoundingClientRect().width + gap;
+    }
+    function sync(){
+      var max = track.scrollWidth - track.clientWidth - 2;
+      prev.disabled = track.scrollLeft <= 2;
+      next.disabled = track.scrollLeft >= max;
+      if(cur){
+        var i = Math.round(track.scrollLeft / step()) + 1;
+        cur.textContent = Math.min(i, track.children.length);
+      }
+    }
+    prev.addEventListener('click', function(){ track.scrollLeft -= step(); });
+    next.addEventListener('click', function(){ track.scrollLeft += step(); });
+    track.addEventListener('scroll', function(){
+      window.clearTimeout(track._t);
+      track._t = window.setTimeout(sync, 90);
+    }, {passive:true});
+    window.addEventListener('resize', sync);
+    sync();
+  });
+
+  /* модалка с видео */
+  (function(){
+    var vm = document.getElementById('vmodal');
+    if(!vm) return;
+    var box = document.getElementById('vmBox'), last = null;
+    function id(u){
+      if(!u) return '';
+      if(/^[\w-]{6,15}$/.test(u)) return u;
+      var m = u.match(/(?:youtu\.be\/|v=|\/embed\/|\/shorts\/)([\w-]{6,15})/);
+      return m ? m[1] : '';
+    }
+    function open(url){
+      var v = id(url);
+      box.innerHTML = '';
+      var fr = document.createElement('iframe');
+      fr.src = v ? 'https://www.youtube.com/embed/' + v + '?autoplay=1&rel=0'
+                 : (/^https?:/.test(url) ? url : '');
+      fr.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; picture-in-picture; fullscreen';
+      fr.setAttribute('allowfullscreen','');
+      fr.title = 'Видео';
+      box.appendChild(fr);
+      last = document.activeElement;
+      vm.hidden = false; vm.classList.add('is-open');
+      requestAnimationFrame(function(){ vm.classList.add('is-shown'); });
+      document.body.style.overflow = 'hidden';
+      document.getElementById('vmClose').focus();
+    }
+    function close(){
+      vm.classList.remove('is-shown');
+      window.setTimeout(function(){
+        vm.classList.remove('is-open'); vm.hidden = true; box.innerHTML = '';
+      }, 300);
+      document.body.style.overflow = '';
+      if(last && last.focus) last.focus();
+    }
+    document.querySelectorAll('[data-video]').forEach(function(el){
+      el.addEventListener('click', function(e){
+        var url = el.getAttribute('data-video');
+        if(!url){ e.preventDefault(); return; }   /* ссылки ещё не проставлены */
+        e.preventDefault(); open(url);
+      });
+    });
+    document.getElementById('vmClose').addEventListener('click', close);
+    vm.addEventListener('click', function(e){ if(e.target === vm) close(); });
+    document.addEventListener('keydown', function(e){
+      if(!vm.hidden && e.key === 'Escape') close();
+    });
+  })();
+
+  /* мобильное меню */
+  (function(){
+    var b = document.getElementById('burger'), m = document.getElementById('mobmenu');
+    if(!b || !m) return;
+    function set(open){
+      b.setAttribute('aria-expanded', open ? 'true' : 'false');
+      m.hidden = !open;
+    }
+    b.addEventListener('click', function(){ set(m.hidden); });
+    m.addEventListener('click', function(e){ if(e.target.tagName === 'A') set(false); });
+    document.addEventListener('keydown', function(e){ if(e.key === 'Escape' && !m.hidden){ set(false); b.focus(); } });
+    document.addEventListener('click', function(e){
+      if(!m.hidden && !m.contains(e.target) && !b.contains(e.target)) set(false);
+    });
+    window.addEventListener('resize', function(){ if(window.innerWidth >= 1040) set(false); });
   })();
 })();
 </script>
