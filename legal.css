@@ -1,0 +1,33 @@
+:root{
+  --void:#0B0B0D;--paper:#F2EFE9;--muted:#908D86;
+  --line:rgba(242,239,233,.13);--line-2:rgba(242,239,233,.07);--beam:#FFE7C0;
+  --sp-2:8px;--sp-3:16px;--sp-4:24px;--sp-6:32px;--sp-8:48px;--sp-12:64px;--sp-16:88px;
+  --display:"Unbounded","Golos Text",system-ui,sans-serif;
+  --sans:"Golos Text","Helvetica Neue",Arial,sans-serif;
+  --ease:cubic-bezier(.22,.61,.36,1);
+}
+*{box-sizing:border-box}
+body{margin:0;background:#000;color:var(--paper);font-family:var(--sans);font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased}
+.wrap{width:100%;max-width:800px;margin:0 auto;padding:0 var(--sp-4)}
+@media(min-width:900px){.wrap{padding:0 var(--sp-6)}}
+a{color:inherit}
+.top{border-bottom:1px solid var(--line-2);padding:var(--sp-6) 0}
+.top .wrap{display:flex;justify-content:space-between;align-items:center;gap:var(--sp-4)}
+.mark{font-family:var(--display);font-weight:700;letter-spacing:-.04em;font-size:20px;text-decoration:none}
+.back{font-size:14px;color:var(--muted);text-decoration:none;transition:color .2s}
+.back:hover{color:var(--paper)}
+main{padding:var(--sp-16) 0 var(--sp-12)}
+h1{font-family:var(--display);font-weight:600;font-size:clamp(28px,5vw,46px);line-height:1.1;letter-spacing:-.03em;margin:0 0 var(--sp-3)}
+.meta{color:var(--muted);font-size:14px;margin:0 0 var(--sp-12);letter-spacing:.02em}
+h2{font-family:var(--display);font-weight:500;font-size:clamp(19px,2.4vw,23px);line-height:1.25;letter-spacing:-.015em;margin:var(--sp-12) 0 var(--sp-3)}
+h2 .n{color:var(--beam);font-size:.72em;margin-right:12px;letter-spacing:0}
+p,li{color:#D9D5CD}
+p{margin:0 0 var(--sp-3)}
+ul,ol{margin:0 0 var(--sp-3);padding-left:22px}
+li{margin-bottom:6px}
+.box{border:1px solid var(--line-2);border-radius:16px;padding:var(--sp-6);margin-top:var(--sp-8);background:rgba(242,239,233,.025)}
+.box p:last-child{margin-bottom:0}
+.box b{color:var(--paper);font-weight:600}
+footer{border-top:1px solid var(--line-2);margin-top:var(--sp-16);padding:var(--sp-8) 0 var(--sp-12);color:var(--muted);font-size:14px}
+footer a{color:var(--muted);transition:color .2s}
+footer a:hover{color:var(--paper)}

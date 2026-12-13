@@ -142,7 +142,16 @@ p{margin:0 0 var(--sp-3);max-width:64ch}
 @media(max-width:620px){.nav{margin:0 12px;padding-left:16px}.nav .btn{padding:0 16px;font-size:13px}}
 
 /* ---------- первый экран ---------- */
-.hero{min-height:100svh;padding:0;display:flex;align-items:flex-end;position:relative;overflow:hidden}
+/* чёрная шапка: без фонового фото и без зерна */
+.hero{min-height:100svh;padding:0;display:flex;align-items:flex-end;position:relative;overflow:hidden;background:#000;isolation:isolate}
+.hero::before{
+  content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
+  background:radial-gradient(70% 55% at 72% 46%, rgba(255,231,192,.07), transparent 68%);
+}
+.hero-lead .since{color:var(--beam);letter-spacing:.04em;white-space:nowrap}
+
+/* 01 В цифрах: без верхнего градиента, ровное продолжение шапки */
+.plain-top{background:none;border-top:0;border-bottom:1px solid var(--line-2)}
 .hero-bg{position:absolute;inset:0;z-index:0}
 .hero-bg img{
   width:100%;height:100%;object-fit:cover;object-position:center 38%;
@@ -181,7 +190,7 @@ p{margin:0 0 var(--sp-3);max-width:64ch}
 .hero-inner{position:relative;z-index:3;width:100%;padding-bottom:var(--sp-12);padding-top:150px}
 .hero .eyebrow{
   font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--beam);
-  display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-bottom:var(--sp-6);
+  display:flex;column-gap:14px;row-gap:4px;align-items:center;flex-wrap:wrap;margin-bottom:var(--sp-6);
 }
 .hero .eyebrow span{opacity:.72;color:var(--paper)}
 .hero h1{
@@ -453,22 +462,19 @@ footer.site{
 <main id="top">
 
   <!-- ПЕРВЫЙ ЭКРАН -->
-  <header class="hero grainy" id="hero">
-    <div class="hero-bg">
-      <img src="img/hero-crowd.jpg" alt="Гости на танцполе в луче прожектора" fetchpriority="high">
-    </div>
+  <header class="hero" id="hero">
     <div class="hero-figure" aria-hidden="true">
       <img src="img/hero-cutout.webp" alt="">
     </div>
 
     <div class="wrap hero-inner">
-      <p class="eyebrow">Ну очень крутой ведущий <span>Калининград и выезды</span></p>
+      <p class="eyebrow">Ну очень крутой ведущий <span>Калининград / Москва / Санкт-Петербург и др.</span></p>
       <h1>
         <span class="l"><i>Алексей</i></span>
         <span class="l"><i>Калинин</i></span>
       </h1>
       <div class="hero-foot">
-        <p class="hero-lead">Частные, корпоративные и деловые события. Восьмой год делаю так, чтобы главным героем вечера были вы.</p>
+        <p class="hero-lead">Частные, корпоративные и деловые события. <span class="since">Since 2019</span></p>
         <div class="hero-cta">
           <a class="btn btn-primary" href="https://t.me/alexeykalinin039">Написать в Telegram <span class="dot"></span></a>
           <a class="btn btn-ghost" href="#prices">Цены</a>
@@ -479,7 +485,7 @@ footer.site{
   </header>
 
   <!-- 01 ЦИФРЫ -->
-  <section id="figures" class="panel">
+  <section id="figures" class="plain-top">
     <div class="wrap">
       <p class="label reveal"><span class="n">01</span> В цифрах</p>
       <div class="figs">
@@ -511,7 +517,7 @@ footer.site{
 
       <div class="cols cols-3">
         <div class="trait reveal" data-d="1"><h3>Лёгкость</h3><p>Со мной правда легко. Я гибкий и перестраиваюсь по ходу вечера.</p></div>
-        <div class="trait reveal" data-d="2"><h3>Комфорт</h3><p>Не будет такого, что гости и хозяева вечера за что-то переживают.</p></div>
+        <div class="trait reveal" data-d="2"><h3>Комфорт</h3><p>Не будет такого, что гости и заказчик за что-то переживают.</p></div>
         <div class="trait reveal" data-d="3"><h3>Уважение</h3><p>К себе, к заказчикам, к людям в зале. Без исключений.</p></div>
       </div>
 
@@ -537,7 +543,7 @@ footer.site{
   <section id="formats">
     <div class="wrap">
       <p class="label reveal"><span class="n">03</span> Что я веду</p>
-      <h2 class="reveal">Шесть форматов</h2>
+      <h2 class="reveal">Семь форматов</h2>
       <p class="lede reveal formats-hint" data-d="1">Наведите на строку, чтобы увидеть кадр и описание.</p>
       <div class="formats">
         <div class="format reveal">
@@ -545,7 +551,7 @@ footer.site{
           <div class="thumb ph"><span>03-01 свадьба</span></div>
           <div class="txt">
             <h3>Свадьбы</h3>
-            <p>Велком, церемония и банкет. Сейчас это основное направление.</p>
+            <p>Велком, выездная церемония и банкет.</p>
           </div>
         </div>
         <div class="format reveal">
@@ -561,7 +567,7 @@ footer.site{
           <div class="thumb ph"><span>03-03 деловое</span></div>
           <div class="txt">
             <h3>Деловые события и MICE</h3>
-            <p>Конференции, гала-ужины, открытия, модерация. Направление, в которое хочу уходить глубже.</p>
+            <p>Конференции, гала-ужины, открытия, модерация.</p>
           </div>
         </div>
         <div class="format reveal">
@@ -586,6 +592,14 @@ footer.site{
           <div class="txt">
             <h3>Эфиры и показы</h3>
             <p>Модельные показы Karl Lagerfeld и Coccinelle, прямые эфиры, встречи со звёздами.</p>
+          </div>
+        </div>
+        <div class="format reveal">
+          <div class="idx">07</div>
+          <div class="thumb ph"><span>03-07 под ключ</span></div>
+          <div class="txt">
+            <h3>Мероприятие под ключ</h3>
+            <p>Собираю команду и беру на себя всё: площадку, технику, артистов, декор, тайминг и сам вечер. Вам остаётся прийти и быть гостем. 10% от бюджета, минимум 200 000 ₽.</p>
           </div>
         </div>
       </div>
@@ -613,6 +627,11 @@ footer.site{
           <div class="what">Выпускной вечер</div>
           <div class="incl">Велком и до 5 часов банкетной части</div>
           <div class="sum">140 000 ₽</div>
+        </div>
+        <div class="price reveal">
+          <div class="what">Мероприятие под ключ</div>
+          <div class="incl">Организация целиком: площадка, техника, артисты, декор, ведение</div>
+          <div class="sum">10% от бюджета<small>минимум 200 000 ₽</small></div>
         </div>
         <div class="price reveal">
           <div class="what">Другие проекты</div>
@@ -824,7 +843,7 @@ footer.site{
     </div>
     <p class="legal">
       ИП Калинин Алексей Владиславович · ИНН 390517897343<br>
-      <a href="#">Политика обработки персональных данных</a> · <a href="#">Публичная оферта</a><br>
+      <a href="privacy.html">Политика обработки персональных данных</a> · <a href="offer.html">Публичная оферта</a><br>
       © 2026
     </p>
   </div>
