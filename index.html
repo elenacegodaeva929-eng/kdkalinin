@@ -185,12 +185,36 @@ p{margin:0 0 var(--sp-3);max-width:64ch}
 /* 01 В цифрах: без верхнего градиента, ровное продолжение шапки */
 .plain-top{background:none;border-top:0;border-bottom:1px solid var(--line-2)}
 .hero-bg{position:absolute;inset:0;z-index:0}
+.hero-bg picture{position:absolute;inset:0;display:block}
 .hero-bg img{
   width:100%;height:100%;object-fit:cover;object-position:center 38%;
   filter:grayscale(1) contrast(1.1) brightness(.38);
   transform:scale(1.06);animation:slowdrift 28s var(--ease) infinite alternate;
 }
 @keyframes slowdrift{from{transform:scale(1.06)}to{transform:scale(1.14) translate3d(-1.5%,-1.5%,0)}}
+
+/* телефон: крупный портрет вместо мелкого кадра с толпой.
+   Мелкая фактура на плотном экране рябила, поэтому ещё и гасим движение фона. */
+@media(max-width:999px){
+  /* портрет занимает верхнюю часть экрана и уходит в чёрное, текст лежит под ним */
+  .hero-bg{inset:0 0 auto 0;height:58svh}
+  .hero-bg img{
+    object-position:center 12%;
+    filter:grayscale(1) contrast(1.04) brightness(.86);
+    transform:none;animation:none;
+  }
+  .hero-bg::after{
+    background:linear-gradient(to bottom,
+      rgba(11,11,13,.42) 0%, rgba(11,11,13,0) 26%,
+      rgba(11,11,13,.35) 62%, rgba(11,11,13,.92) 88%, var(--void) 100%);
+  }
+  /* зерно крупнее, слабее и медленнее: на ретине мелкое зерно читается как рябь */
+  .grainy::after{background-size:420px 420px;opacity:.08;animation-duration:2.2s}
+}
+@media(prefers-reduced-motion:reduce){
+  .grainy::after{animation:none}
+  .hero-bg img{animation:none}
+}
 .hero-bg::after{
   content:"";position:absolute;inset:0;
   background:linear-gradient(to bottom, rgba(11,11,13,.62) 0%, rgba(11,11,13,.3) 32%, rgba(11,11,13,.9) 84%, var(--void) 100%);
@@ -499,7 +523,6 @@ p{margin:0 0 var(--sp-3);max-width:64ch}
 .vcard:hover{border-color:var(--line);transform:translateY(-3px)}
 .vcard .frame{display:block;position:relative;aspect-ratio:16/9;overflow:hidden}
 .vcard .frame.ph{border:0;border-radius:0;font-size:9px;letter-spacing:.1em;padding:0}
-.vcard .frame.ph>span:first-child{position:absolute;top:9px;left:11px;max-width:none}
 .vcard .frame img{width:100%;height:100%;object-fit:cover}
 .vcard .cap{display:block;padding:11px 13px 13px;font-size:13px}
 .vcard .cap span{display:block;color:var(--muted);font-size:11px;letter-spacing:.1em;text-transform:uppercase;margin-top:3px}
@@ -660,7 +683,10 @@ footer.site{
   <!-- ПЕРВЫЙ ЭКРАН -->
   <header class="hero grainy" id="hero">
     <div class="hero-bg">
-      <img src="img/hero-crowd.jpg" alt="Гости на танцполе в луче прожектора" fetchpriority="high">
+      <picture>
+        <source media="(max-width:999px)" srcset="img/hero-mobile.webp">
+        <img src="img/hero-crowd.jpg" alt="Алексей Калинин, ведущий мероприятий" fetchpriority="high">
+      </picture>
     </div>
     <div class="hero-figure" aria-hidden="true">
       <img src="img/hero-cutout.webp" alt="">
@@ -798,7 +824,7 @@ footer.site{
           <div class="thumb shot"><img src="img/03-07.webp" alt="Площадка мероприятия, организованного под ключ" loading="lazy"></div>
           <div class="txt">
             <h3>Мероприятие под ключ</h3>
-            <p>Собираю команду и беру на себя всё: площадку, технику, артистов, декор, тайминг и сам вечер. Вам остаётся прийти и быть гостем. 10% от бюджета, минимум 200 000 ₽.</p>
+            <p>Организация события целиком: концепция, команда, площадка и подрядчики, айдентика и полиграфия, меню и дегустация, логистика гостей, координация в день. Ведение оплачивается отдельно. 10% от бюджета без учёта гонорара ведущего, минимум 200 000 ₽.</p>
           </div>
         </div>
       </div>
@@ -829,8 +855,8 @@ footer.site{
         </div>
         <div class="price reveal">
           <div class="what">Мероприятие под ключ</div>
-          <div class="incl">Организация целиком: площадка, техника, артисты, декор, ведение</div>
-          <div class="sum">10% от бюджета<small>минимум 200 000 ₽</small></div>
+          <div class="incl">Концепция, команда, площадка, подрядчики, айдентика, меню, логистика, координация. Без ведения</div>
+          <div class="sum">10% от бюджета<small>без учёта гонорара ведущего, минимум 200 000 ₽</small></div>
         </div>
         <div class="price reveal">
           <div class="what">Другие проекты</div>
@@ -843,7 +869,7 @@ footer.site{
         <div class="term reveal" data-d="2"><b>Доплата</b><span>Только за часы переработки сверх согласованных.</span></div>
         <div class="term reveal" data-d="3"><b>Репетиции и съёмки</b><span>Обсуждаются индивидуально под задачу.</span></div>
         <div class="term reveal" data-d="1"><b>Выезд в другой город</b><span>Билеты туда и обратно плюс проживание.</span></div>
-        <div class="term reveal" data-d="2"><b>Бронь даты</b><span>Предоплата 25 процентов, дата фиксируется после предоплаты и договора.</span></div>
+        <div class="term reveal" data-d="2"><b>Бронь даты</b><span>Задаток 30 000 ₽ и договор. Для организации под ключ задаток 50 000 ₽.</span></div>
         <div class="term reveal" data-d="3"><b>Сезонность</b><span>Май, июнь, июль и сентябрь по базовой цене, август дороже.</span></div>
       </div>
     </div>
@@ -983,34 +1009,34 @@ footer.site{
     <div class="wrap">
       <p class="label reveal"><span class="n">07</span> Видео</p>
       <h2 class="reveal">Как это выглядит вживую</h2>
-      <a class="v-main ph r-wide reveal" data-video="" data-d="1" href="#" aria-label="Промо-ролик: смотреть">
-        <span>07-00 промо-ролик, 16:9</span>
+      <a class="v-main ph r-wide reveal" data-video="https://rutube.ru/video/cfe276c816a9b1e27d7f403e06c98589/" data-d="1" href="https://rutube.ru/video/cfe276c816a9b1e27d7f403e06c98589/" target="_blank" rel="noopener" aria-label="Смотреть ролик">
+        <span>Проект «Игра начинается»</span>
         <span class="play"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></span>
       </a>
       <div class="v-grid">
-        <a class="vcard reveal" data-video="" data-d="1" href="#" aria-label="Свадьба: смотреть видео">
-          <span class="frame ph"><span>07-01</span><span class="play"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></span></span>
+        <a class="vcard reveal" data-video="https://rutube.ru/video/8b8d46a04e0cea56ee00057b9d5dcf63/" data-d="1" href="https://rutube.ru/video/8b8d46a04e0cea56ee00057b9d5dcf63/" target="_blank" rel="noopener" aria-label="Свадьба: смотреть видео">
+          <span class="frame ph"><span class="play"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></span></span>
           <span class="cap">Свадьба</span>
         </a>
-        <a class="vcard reveal" data-video="" data-d="2" href="#" aria-label="Корпоратив: смотреть видео">
-          <span class="frame ph"><span>07-02</span><span class="play"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></span></span>
-          <span class="cap">Корпоратив</span>
+        <a class="vcard reveal" data-video="https://rutube.ru/video/6f8456f13892ab71b213f7137a195070/" data-d="2" href="https://rutube.ru/video/6f8456f13892ab71b213f7137a195070/" target="_blank" rel="noopener" aria-label="Мероприятие: смотреть видео">
+          <span class="frame ph"><span class="play"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></span></span>
+          <span class="cap">Мероприятие</span>
         </a>
-        <a class="vcard reveal" data-video="" data-d="3" href="#" aria-label="Деловое событие: смотреть видео">
-          <span class="frame ph"><span>07-03</span><span class="play"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></span></span>
-          <span class="cap">Деловое событие</span>
+        <a class="vcard reveal" data-video="https://rutube.ru/video/ebf69c2a1c7c3a0e1332024cd152f8ac/" data-d="3" href="https://rutube.ru/video/ebf69c2a1c7c3a0e1332024cd152f8ac/" target="_blank" rel="noopener" aria-label="Мероприятие: смотреть видео">
+          <span class="frame ph"><span class="play"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></span></span>
+          <span class="cap">Мероприятие</span>
         </a>
-        <a class="vcard reveal" data-video="" data-d="1" href="#" aria-label="Выпускной: смотреть видео">
-          <span class="frame ph"><span>07-04</span><span class="play"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></span></span>
-          <span class="cap">Выпускной</span>
+        <a class="vcard reveal" data-video="https://rutube.ru/video/cfe276c816a9b1e27d7f403e06c98589/" data-d="1" href="https://rutube.ru/video/cfe276c816a9b1e27d7f403e06c98589/" target="_blank" rel="noopener" aria-label="Проект под ключ: смотреть видео">
+          <span class="frame ph"><span class="play"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></span></span>
+          <span class="cap">Проект под ключ</span>
         </a>
-        <a class="vcard reveal" data-video="" data-d="2" href="#" aria-label="Городское событие: смотреть видео">
-          <span class="frame ph"><span>07-05</span><span class="play"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></span></span>
-          <span class="cap">Городское событие</span>
+        <a class="vcard reveal" data-video="https://rutube.ru/video/private/347853804883ed17f4a810f8df0ee0ed/?p=32deqkGZ7LP8afjgady9XQ" data-d="2" href="https://rutube.ru/video/private/347853804883ed17f4a810f8df0ee0ed/?p=32deqkGZ7LP8afjgady9XQ" target="_blank" rel="noopener" aria-label="Мероприятие: смотреть видео">
+          <span class="frame ph"><span class="play"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></span></span>
+          <span class="cap">Мероприятие</span>
         </a>
-        <a class="vcard reveal" data-video="" data-d="3" href="#" aria-label="Показ и эфир: смотреть видео">
-          <span class="frame ph"><span>07-06</span><span class="play"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></span></span>
-          <span class="cap">Показ и эфир</span>
+        <a class="vcard reveal" data-video="https://r2be.ru/ELw6JkQ" data-d="3" href="https://r2be.ru/ELw6JkQ" target="_blank" rel="noopener" aria-label="Мероприятие: смотреть видео">
+          <span class="frame ph"><span class="play"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></span></span>
+          <span class="cap">Мероприятие</span>
         </a>
       </div>
     </div>
@@ -1061,7 +1087,7 @@ footer.site{
       <p class="lede reveal" data-d="1">Семь шагов, в которых понятно, кто что делает и когда.</p>
       <div class="steps">
         <div class="scard reveal" data-d="1"><span class="ghost">01</span><div class="top"><i></i> Шаг 01</div><h3>Заявка</h3><p>Вы пишете в мессенджер, я задаю базовые вопросы, чтобы понять задачу.</p></div>
-        <div class="scard reveal" data-d="2"><span class="ghost">02</span><div class="top"><i></i> Шаг 02</div><h3>Бронь</h3><p>Предоплата 25 процентов и договор. С этого момента дата ваша.</p></div>
+        <div class="scard reveal" data-d="2"><span class="ghost">02</span><div class="top"><i></i> Шаг 02</div><h3>Бронь</h3><p>Задаток и договор. С этого момента дата ваша и из графика не уходит.</p></div>
         <div class="scard reveal" data-d="3"><span class="ghost">03</span><div class="top"><i></i> Шаг 03</div><h3>Встреча-знакомство</h3><p>Обсуждаем детали вечера и выстраиваем коммуникацию.</p></div>
         <div class="scard reveal" data-d="1"><span class="ghost">04</span><div class="top"><i></i> Шаг 04</div><h3>Общий чат</h3><p>Присылаю анкету, вы собираете референсы и вайб вечера.</p></div>
         <div class="scard reveal" data-d="2"><span class="ghost">05</span><div class="top"><i></i> Шаг 05</div><h3>Сценарий</h3><p>Собираю концепцию под вас: тайминг, интерактивы, презентации.</p></div>
@@ -1103,10 +1129,12 @@ footer.site{
       <p class="label reveal"><span class="n">11</span> Вопросы</p>
       <h2 class="reveal">Что спрашивают чаще всего</h2>
       <div class="faq">
-        <details><summary>Как забронировать дату<span class="pm"></span></summary><div class="answer">Пишете в телеграм, обсуждаем задачу, вносите предоплату 25 процентов и подписываем договор. До этого момента дата считается свободной.</div></details>
+        <details><summary>Свободна ли у вас дата<span class="pm"></span></summary><div class="answer">Самый частый вопрос. Ответ всегда конкретный: да или нет. Напишите дату в телеграм, отвечу сразу. Дата держится только после задатка и договора, до этого она считается свободной.</div></details>
+        <details><summary>Сколько часов вы ведёте<span class="pm"></span></summary><div class="answer">На свадьбе: велком до часа, выездная церемония около часа, банкет до пяти часов ведения. Всё, что сверх, считается переработкой по часам, и об этом договариваемся заранее, а не в два часа ночи.</div></details>
+        <details><summary>Как забронировать дату<span class="pm"></span></summary><div class="answer">Пишете в телеграм, обсуждаем задачу, вносите задаток и подписываем договор. Остаток оплачивается не позднее следующего дня после мероприятия.</div></details>
+        <details><summary>В чём вы будете одеты<span class="pm"></span></summary><div class="answer">Образ подбираю под проект и концепцию. Если у вечера есть дресс-код или цветовая схема, скажите заранее, встроюсь.</div></details>
         <details><summary>Входит ли выездная регистрация в стоимость<span class="pm"></span></summary><div class="answer">Да, церемония входит в работу ведущего и отдельно не оплачивается.</div></details>
-        <details><summary>Что будет, если вечер затянется<span class="pm"></span></summary><div class="answer">В стоимость входит до пяти часов банкетной части. Всё, что сверх, считается как переработка по часам, и об этом договариваемся заранее, а не в два часа ночи.</div></details>
-        <details><summary>Будут ли конкурсы<span class="pm"></span></summary><div class="answer">Дурацких конкурсов не будет. Интерактивы собираются под конкретную компанию гостей, а не берутся из общего списка.</div></details>
+        <details><summary>Будут ли конкурсы<span class="pm"></span></summary><div class="answer">Всё индивидуально. Интерактивы собираются по анкетам гостей под конкретную компанию, а не берутся из общего списка. Дурацких конкурсов не будет.</div></details>
         <details><summary>Нужно ли отдельно искать диджея<span class="pm"></span></summary><div class="answer">Не обязательно. Я работаю в связке с диджеем и могу собрать всю команду: техническое обеспечение, координаторов, площадку.</div></details>
         <details><summary>Выезжаете ли вы в другие города<span class="pm"></span></summary><div class="answer">Да. Уже работал в Москве, Петербурге, Крыму и на Сахалине. К гонорару добавляются билеты и проживание.</div></details>
       </div>
@@ -1339,18 +1367,21 @@ footer.site{
     var vm = document.getElementById('vmodal');
     if(!vm) return;
     var box = document.getElementById('vmBox'), last = null;
-    function id(u){
+    function embed(u){
       if(!u) return '';
-      if(/^[\w-]{6,15}$/.test(u)) return u;
-      var m = u.match(/(?:youtu\.be\/|v=|\/embed\/|\/shorts\/)([\w-]{6,15})/);
-      return m ? m[1] : '';
+      var r = u.match(/rutube\.ru\/video\/(?:private\/)?([0-9a-f]{32})/);
+      if(r){
+        var q = u.match(/[?&]p=([^&]+)/);
+        return 'https://rutube.ru/play/embed/' + r[1] + '/' + (q ? '?p=' + q[1] : '');
+      }
+      var y = u.match(/(?:youtu\.be\/|v=|\/embed\/|\/shorts\/)([\w-]{6,15})/);
+      if(y) return 'https://www.youtube.com/embed/' + y[1] + '?autoplay=1&rel=0';
+      return '';
     }
     function open(url){
-      var v = id(url);
       box.innerHTML = '';
       var fr = document.createElement('iframe');
-      fr.src = v ? 'https://www.youtube.com/embed/' + v + '?autoplay=1&rel=0'
-                 : (/^https?:/.test(url) ? url : '');
+      fr.src = embed(url);
       fr.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; picture-in-picture; fullscreen';
       fr.setAttribute('allowfullscreen','');
       fr.title = 'Видео';
@@ -1372,7 +1403,8 @@ footer.site{
     document.querySelectorAll('[data-video]').forEach(function(el){
       el.addEventListener('click', function(e){
         var url = el.getAttribute('data-video');
-        if(!url){ e.preventDefault(); return; }   /* ссылки ещё не проставлены */
+        if(!url){ e.preventDefault(); return; }
+        if(!embed(url)) return;                /* сервис без встраивания — открываем вкладкой */
         e.preventDefault(); open(url);
       });
     });
