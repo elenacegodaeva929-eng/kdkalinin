@@ -196,17 +196,17 @@ p{margin:0 0 var(--sp-3);max-width:64ch}
 /* телефон: крупный портрет вместо мелкого кадра с толпой.
    Мелкая фактура на плотном экране рябила, поэтому ещё и гасим движение фона. */
 @media(max-width:999px){
-  /* портрет занимает верхнюю часть экрана и уходит в чёрное, текст лежит под ним */
-  .hero-bg{inset:0 0 auto 0;height:58svh}
+  /* портрет целиком, без обрезки: contain вписывает кадр, края у него уже растворены в фон */
+  .hero-bg{inset:100px 0 auto 0;height:58svh}
   .hero-bg img{
-    object-position:center 12%;
-    filter:grayscale(1) contrast(1.04) brightness(.86);
+    object-fit:contain;object-position:center top;
+    filter:grayscale(1) contrast(1.02);
     transform:none;animation:none;
   }
   .hero-bg::after{
     background:linear-gradient(to bottom,
-      rgba(11,11,13,.42) 0%, rgba(11,11,13,0) 26%,
-      rgba(11,11,13,.35) 62%, rgba(11,11,13,.92) 88%, var(--void) 100%);
+      rgba(11,11,13,0) 0%, rgba(11,11,13,0) 62%,
+      rgba(11,11,13,.42) 82%, rgba(11,11,13,.86) 94%, var(--void) 100%);
   }
   /* зерно крупнее, слабее и медленнее: на ретине мелкое зерно читается как рябь */
   .grainy::after{background-size:420px 420px;opacity:.08;animation-duration:2.2s}
