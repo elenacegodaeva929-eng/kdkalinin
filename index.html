@@ -4,6 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Алексей Калинин — ведущий мероприятий, Калининград</title>
+<link rel="canonical" href="https://kdkalinin.ru/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://kdkalinin.ru/">
+<meta property="og:title" content="Алексей Калинин — ведущий мероприятий">
+<meta property="og:description" content="Частные, корпоративные и деловые события. Калининград, Москва, Санкт-Петербург и др. Since 2019.">
 <meta name="description" content="Алексей Калинин — ведущий частных, корпоративных и деловых событий. Калининград и выезды. Более 500 мероприятий за 8 лет, прозрачные цены.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -127,12 +132,11 @@ p{margin:0 0 var(--sp-3);max-width:64ch}
 .nav{
   pointer-events:auto;display:flex;align-items:center;gap:var(--sp-4);
   margin:0 auto;max-width:1120px;padding:9px 9px 9px 22px;border-radius:22px;
-  background:rgba(14,15,17,.55);border:1px solid var(--line);
-  backdrop-filter:blur(16px) saturate(1.4);-webkit-backdrop-filter:blur(16px) saturate(1.4);
-  box-shadow:0 18px 50px rgba(0,0,0,.45);
-  transition:background-color .3s var(--ease);
+  background:#07080A;border:1px solid var(--line);
+  box-shadow:0 18px 50px rgba(0,0,0,.55);
+  transition:box-shadow .3s var(--ease);
 }
-.nav.is-solid{background:rgba(10,11,13,.84)}
+.nav.is-solid{box-shadow:0 22px 60px rgba(0,0,0,.7)}
 .nav .mark{font-family:var(--display);font-weight:700;font-size:19px;letter-spacing:-.08em;text-decoration:none}
 .nav ul{display:none;list-style:none;margin:0;padding:0;gap:22px;margin-left:auto;font-size:14px}
 .nav ul a{text-decoration:none;color:var(--muted);transition:color .2s}
@@ -142,12 +146,7 @@ p{margin:0 0 var(--sp-3);max-width:64ch}
 @media(max-width:620px){.nav{margin:0 12px;padding-left:16px}.nav .btn{padding:0 16px;font-size:13px}}
 
 /* ---------- первый экран ---------- */
-/* чёрная шапка: без фонового фото и без зерна */
-.hero{min-height:100svh;padding:0;display:flex;align-items:flex-end;position:relative;overflow:hidden;background:#000;isolation:isolate}
-.hero::before{
-  content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
-  background:radial-gradient(70% 55% at 72% 46%, rgba(255,231,192,.07), transparent 68%);
-}
+.hero{min-height:100svh;padding:0;display:flex;align-items:flex-end;position:relative;overflow:hidden;background:#000}
 .hero-lead .since{color:var(--beam);letter-spacing:.04em;white-space:nowrap}
 
 /* 01 В цифрах: без верхнего градиента, ровное продолжение шапки */
@@ -330,17 +329,83 @@ p{margin:0 0 var(--sp-3);max-width:64ch}
 .ach h3{font-size:18px;margin-bottom:6px}
 .ach p{margin:0;color:var(--muted);font-size:15px}
 
-/* ---------- отзывы ---------- */
-.reviews{display:grid;gap:var(--sp-4);margin-top:var(--sp-8)}
-@media(min-width:800px){.reviews{grid-template-columns:repeat(2,1fr);gap:var(--sp-6)}}
-.review{
-  border:1px solid var(--line-2);border-radius:20px;padding:12px;background:rgba(242,239,233,.025);
-  transition:transform .45s var(--ease),border-color .3s var(--ease);
+/* ---------- отзывы: компактная галерея ---------- */
+.rev-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:var(--sp-8)}
+@media(min-width:560px){.rev-grid{grid-template-columns:repeat(3,1fr);gap:12px}}
+@media(min-width:900px){.rev-grid{grid-template-columns:repeat(4,1fr);gap:14px}}
+@media(min-width:1200px){.rev-grid{grid-template-columns:repeat(5,1fr)}}
+.rev{
+  display:block;width:100%;padding:0;margin:0;cursor:pointer;font:inherit;color:inherit;text-align:left;
+  border:1px solid var(--line-2);border-radius:14px;overflow:hidden;background:var(--ink-2);
+  transition:border-color .3s var(--ease),transform .4s var(--ease),box-shadow .4s var(--ease);
 }
-.review:hover{transform:translateY(-4px);border-color:var(--line)}
-.review .frame{border-radius:12px;overflow:hidden}
-.review .meta{display:flex;justify-content:space-between;gap:12px;padding:14px 8px 6px;font-size:13px;color:var(--muted)}
-.review .meta b{color:var(--paper);font-weight:500}
+.rev:hover,.rev:focus-visible{border-color:var(--line);transform:translateY(-3px);box-shadow:0 14px 34px rgba(0,0,0,.45)}
+.rev .frame{position:relative;aspect-ratio:4/3;overflow:hidden;background:var(--ink-2)}
+.rev .frame img{width:100%;height:100%;object-fit:cover;object-position:top center}
+.rev .frame.ph{border:0;border-radius:0;font-size:9px;letter-spacing:.1em;padding:8px}
+.rev .frame::after{
+  content:"";position:absolute;inset:0;opacity:0;transition:opacity .3s var(--ease);
+  background:linear-gradient(180deg, transparent 45%, rgba(0,0,0,.55));
+}
+.rev:hover .frame::after{opacity:1}
+.rev .cap{display:flex;justify-content:space-between;gap:8px;padding:9px 11px 11px;font-size:11px;color:var(--muted);line-height:1.35}
+.rev .cap b{color:var(--paper);font-weight:500}
+.rev-note{margin-top:var(--sp-4);font-size:13px;color:var(--muted)}
+
+/* лайтбокс для отзывов */
+.lb{
+  position:fixed;inset:0;z-index:95;display:none;align-items:center;justify-content:center;
+  padding:var(--sp-4);background:rgba(4,4,6,.93);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+}
+.lb[open],.lb.is-open{display:flex}
+.lb-fig{position:relative;max-width:min(92vw,760px);max-height:88vh;display:flex;flex-direction:column;gap:12px}
+.lb-fig img{max-height:76vh;width:auto;border-radius:14px;border:1px solid var(--line-2);object-fit:contain}
+.lb-ph{
+  width:min(86vw,560px);aspect-ratio:4/3;border-radius:14px;border:1px solid var(--line-2);background:var(--ink-2);
+  display:flex;align-items:center;justify-content:center;color:#6A6762;font-size:12px;letter-spacing:.14em;text-transform:uppercase;
+}
+.lb-cap{color:var(--muted);font-size:14px;text-align:center}
+.lb-cap b{color:var(--paper);font-weight:500}
+.lb-btn{
+  position:absolute;top:50%;transform:translateY(-50%);width:46px;height:46px;border-radius:50%;
+  border:1px solid var(--line);background:rgba(10,11,13,.8);color:var(--paper);cursor:pointer;
+  display:flex;align-items:center;justify-content:center;transition:border-color .2s,background-color .2s;
+}
+.lb-btn:hover{border-color:var(--paper);background:rgba(10,11,13,.95)}
+.lb-prev{left:-62px}.lb-next{right:-62px}
+@media(max-width:900px){.lb-prev{left:-6px}.lb-next{right:-6px}}
+.lb-close{position:fixed;top:18px;right:18px;width:44px;height:44px;border-radius:50%;
+  border:1px solid var(--line);background:rgba(10,11,13,.8);color:var(--paper);cursor:pointer;
+  display:flex;align-items:center;justify-content:center;transition:border-color .2s}
+.lb-close:hover{border-color:var(--paper)}
+
+/* ---------- видео ---------- */
+.v-main{position:relative;border-radius:18px;overflow:hidden;margin-top:var(--sp-8);text-decoration:none}
+.v-main>span:first-child{position:absolute;top:20px;left:0;right:0;max-width:none;text-align:center}
+.v-main.ph{padding:0}
+.v-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:var(--sp-4)}
+@media(min-width:720px){.v-grid{grid-template-columns:repeat(3,1fr);gap:14px}}
+.vcard{
+  position:relative;display:block;border-radius:14px;overflow:hidden;text-decoration:none;color:inherit;
+  border:1px solid var(--line-2);background:var(--ink-2);
+  transition:border-color .3s var(--ease),transform .4s var(--ease)
+}
+.vcard:hover{border-color:var(--line);transform:translateY(-3px)}
+.vcard .frame{position:relative;aspect-ratio:16/9;overflow:hidden}
+.vcard .frame.ph{border:0;border-radius:0;font-size:9px;letter-spacing:.1em;padding:0}
+.vcard .frame.ph>span:first-child{position:absolute;top:9px;left:11px;max-width:none}
+.vcard .frame img{width:100%;height:100%;object-fit:cover}
+.vcard .cap{padding:11px 13px 13px;font-size:13px}
+.vcard .cap span{display:block;color:var(--muted);font-size:11px;letter-spacing:.1em;text-transform:uppercase;margin-top:3px}
+.play{
+  position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+  width:52px;height:52px;border-radius:50%;border:1px solid rgba(242,239,233,.5);
+  background:rgba(10,11,13,.5);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);
+  display:flex;align-items:center;justify-content:center;color:var(--paper);
+  transition:background-color .3s var(--ease),border-color .3s var(--ease),transform .3s var(--ease);
+}
+.v-main .play{width:74px;height:74px}
+.vcard:hover .play,.v-main:hover .play{background:var(--paper);color:var(--void);border-color:var(--paper)}
 
 /* ---------- процесс ---------- */
 .steps{display:grid;gap:14px;margin-top:var(--sp-8)}
@@ -405,23 +470,24 @@ footer.site{
   position:relative;overflow:hidden;background:#000;color:var(--muted);
   border-top:1px solid var(--line-2);padding:var(--sp-16) 0 var(--sp-8);
 }
-.f-glow{
-  position:absolute;inset:0;pointer-events:none;
-  background:
-    radial-gradient(110% 80% at 50% 0%, rgba(255,231,192,.035), transparent 60%),
-    linear-gradient(180deg, rgba(11,11,13,.9), #000 60%);
-}
+.f-glow{position:absolute;inset:0;pointer-events:none;background:#000}
 .f-inner{position:relative;z-index:1}
+.f-top{display:grid;gap:var(--sp-10)}
+@media(min-width:900px){.f-top{grid-template-columns:minmax(200px,.9fr) 2fr;gap:var(--sp-16);align-items:start}}
+.f-brand{display:flex;flex-direction:column;gap:var(--sp-3)}
 .f-mark{
-  font-family:var(--display);font-weight:700;font-size:clamp(78px,20vw,260px);
-  letter-spacing:-.075em;line-height:.8;color:rgba(242,239,233,.11);
-  text-align:center;margin:0 0 var(--sp-16);user-select:none;
+  font-family:var(--display);font-weight:700;font-size:clamp(64px,8vw,122px);
+  letter-spacing:-.075em;line-height:.82;color:rgba(242,239,233,.14);
+  text-align:left;margin:0;user-select:none;
 }
-.foot{display:grid;gap:var(--sp-6);border-top:1px solid var(--line-2);padding-top:var(--sp-8)}
-@media(min-width:900px){.foot{grid-template-columns:1fr 1fr 1fr}}
+.f-tag{margin:0;font-size:14px;line-height:1.7}
+.f-tag a{color:var(--paper);text-decoration:none}
+.f-h{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#6A6762;margin:0 0 12px}
+.foot{display:grid;gap:var(--sp-6);font-size:15px;line-height:1.9}
+@media(min-width:560px){.foot{grid-template-columns:repeat(3,1fr);gap:var(--sp-4)}}
 .foot a{color:var(--muted);text-decoration:none;transition:color .2s}
 .foot a:hover{color:var(--paper)}
-.legal{font-size:12px;line-height:1.7;margin-top:var(--sp-8);color:#6A6762}
+.legal{font-size:12px;line-height:1.7;max-width:none;margin-top:var(--sp-12);padding-top:var(--sp-6);border-top:1px solid var(--line-2);color:#6A6762}
 
 /* ---------- курсор ---------- */
 .ring{
@@ -462,7 +528,10 @@ footer.site{
 <main id="top">
 
   <!-- ПЕРВЫЙ ЭКРАН -->
-  <header class="hero" id="hero">
+  <header class="hero grainy" id="hero">
+    <div class="hero-bg">
+      <img src="img/hero-crowd.jpg" alt="Гости на танцполе в луче прожектора" fetchpriority="high">
+    </div>
     <div class="hero-figure" aria-hidden="true">
       <img src="img/hero-cutout.webp" alt="">
     </div>
@@ -692,23 +761,76 @@ footer.site{
     <div class="wrap">
       <p class="label reveal"><span class="n">06</span> Отзывы</p>
       <h2 class="reveal">Что пишут после события</h2>
-      <div class="reviews">
-        <div class="review reveal" data-d="1">
-          <div class="frame ph r-43"><span>скриншот переписки</span></div>
-          <div class="meta"><b>Имя</b><span>формат, месяц</span></div>
-        </div>
-        <div class="review reveal" data-d="2">
-          <div class="frame ph r-43"><span>скриншот переписки</span></div>
-          <div class="meta"><b>Имя</b><span>формат, месяц</span></div>
-        </div>
-        <div class="review reveal" data-d="1">
-          <div class="frame ph r-43"><span>скриншот переписки</span></div>
-          <div class="meta"><b>Имя</b><span>формат, месяц</span></div>
-        </div>
-        <div class="review reveal" data-d="2">
-          <div class="frame ph r-43"><span>скриншот переписки</span></div>
-          <div class="meta"><b>Имя</b><span>формат, месяц</span></div>
-        </div>
+      <p class="lede reveal" data-d="1">Скриншоты переписок без правок. Нажмите на любой, чтобы прочитать целиком.</p>
+      <div class="rev-grid">
+        <button type="button" class="rev reveal" data-i="0" data-code="06-01" data-name="Имя" data-info="формат, месяц">
+          <span class="frame ph"><span>06-01</span></span>
+          <span class="cap"><b>Имя</b><span>формат, месяц</span></span>
+        </button>
+        <button type="button" class="rev reveal" data-i="1" data-code="06-02" data-name="Имя" data-info="формат, месяц">
+          <span class="frame ph"><span>06-02</span></span>
+          <span class="cap"><b>Имя</b><span>формат, месяц</span></span>
+        </button>
+        <button type="button" class="rev reveal" data-i="2" data-code="06-03" data-name="Имя" data-info="формат, месяц">
+          <span class="frame ph"><span>06-03</span></span>
+          <span class="cap"><b>Имя</b><span>формат, месяц</span></span>
+        </button>
+        <button type="button" class="rev reveal" data-i="3" data-code="06-04" data-name="Имя" data-info="формат, месяц">
+          <span class="frame ph"><span>06-04</span></span>
+          <span class="cap"><b>Имя</b><span>формат, месяц</span></span>
+        </button>
+        <button type="button" class="rev reveal" data-i="4" data-code="06-05" data-name="Имя" data-info="формат, месяц">
+          <span class="frame ph"><span>06-05</span></span>
+          <span class="cap"><b>Имя</b><span>формат, месяц</span></span>
+        </button>
+        <button type="button" class="rev reveal" data-i="5" data-code="06-06" data-name="Имя" data-info="формат, месяц">
+          <span class="frame ph"><span>06-06</span></span>
+          <span class="cap"><b>Имя</b><span>формат, месяц</span></span>
+        </button>
+        <button type="button" class="rev reveal" data-i="6" data-code="06-07" data-name="Имя" data-info="формат, месяц">
+          <span class="frame ph"><span>06-07</span></span>
+          <span class="cap"><b>Имя</b><span>формат, месяц</span></span>
+        </button>
+        <button type="button" class="rev reveal" data-i="7" data-code="06-08" data-name="Имя" data-info="формат, месяц">
+          <span class="frame ph"><span>06-08</span></span>
+          <span class="cap"><b>Имя</b><span>формат, месяц</span></span>
+        </button>
+        <button type="button" class="rev reveal" data-i="8" data-code="06-09" data-name="Имя" data-info="формат, месяц">
+          <span class="frame ph"><span>06-09</span></span>
+          <span class="cap"><b>Имя</b><span>формат, месяц</span></span>
+        </button>
+        <button type="button" class="rev reveal" data-i="9" data-code="06-10" data-name="Имя" data-info="формат, месяц">
+          <span class="frame ph"><span>06-10</span></span>
+          <span class="cap"><b>Имя</b><span>формат, месяц</span></span>
+        </button>
+        <button type="button" class="rev reveal" data-i="10" data-code="06-11" data-name="Имя" data-info="формат, месяц">
+          <span class="frame ph"><span>06-11</span></span>
+          <span class="cap"><b>Имя</b><span>формат, месяц</span></span>
+        </button>
+        <button type="button" class="rev reveal" data-i="11" data-code="06-12" data-name="Имя" data-info="формат, месяц">
+          <span class="frame ph"><span>06-12</span></span>
+          <span class="cap"><b>Имя</b><span>формат, месяц</span></span>
+        </button>
+        <button type="button" class="rev reveal" data-i="12" data-code="06-13" data-name="Имя" data-info="формат, месяц">
+          <span class="frame ph"><span>06-13</span></span>
+          <span class="cap"><b>Имя</b><span>формат, месяц</span></span>
+        </button>
+        <button type="button" class="rev reveal" data-i="13" data-code="06-14" data-name="Имя" data-info="формат, месяц">
+          <span class="frame ph"><span>06-14</span></span>
+          <span class="cap"><b>Имя</b><span>формат, месяц</span></span>
+        </button>
+        <button type="button" class="rev reveal" data-i="14" data-code="06-15" data-name="Имя" data-info="формат, месяц">
+          <span class="frame ph"><span>06-15</span></span>
+          <span class="cap"><b>Имя</b><span>формат, месяц</span></span>
+        </button>
+        <button type="button" class="rev reveal" data-i="15" data-code="06-16" data-name="Имя" data-info="формат, месяц">
+          <span class="frame ph"><span>06-16</span></span>
+          <span class="cap"><b>Имя</b><span>формат, месяц</span></span>
+        </button>
+        <button type="button" class="rev reveal" data-i="16" data-code="06-17" data-name="Имя" data-info="формат, месяц">
+          <span class="frame ph"><span>06-17</span></span>
+          <span class="cap"><b>Имя</b><span>формат, месяц</span></span>
+        </button>
       </div>
     </div>
   </section>
@@ -718,12 +840,37 @@ footer.site{
     <div class="wrap">
       <p class="label reveal"><span class="n">07</span> Видео</p>
       <h2 class="reveal">Как это выглядит вживую</h2>
-      <div class="ph r-wide reveal" data-d="1" style="border-radius:18px;margin-top:var(--sp-8)"><span>Промо-ролик, 16:9</span></div>
-      <div class="cols cols-3" style="margin-top:var(--sp-4);gap:var(--sp-4)">
-        <div class="ph r-wide reveal" data-d="1" style="border-radius:14px"><span>Свадьба</span></div>
-        <div class="ph r-wide reveal" data-d="2" style="border-radius:14px"><span>Корпоратив</span></div>
-        <div class="ph r-wide reveal" data-d="3" style="border-radius:14px"><span>Городское событие</span></div>
+      <a class="v-main ph r-wide reveal" data-d="1" href="#" aria-label="Промо-ролик: смотреть">
+        <span>07-00 промо-ролик, 16:9</span>
+        <span class="play"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></span>
+      </a>
+      <div class="v-grid">
+        <a class="vcard reveal" data-d="1" href="#" aria-label="Свадьба: смотреть видео">
+          <span class="frame ph"><span>07-01</span><span class="play"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></span></span>
+          <span class="cap">Свадьба<span>Полный ролик</span></span>
+        </a>
+        <a class="vcard reveal" data-d="2" href="#" aria-label="Корпоратив: смотреть видео">
+          <span class="frame ph"><span>07-02</span><span class="play"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></span></span>
+          <span class="cap">Корпоратив<span>Полный ролик</span></span>
+        </a>
+        <a class="vcard reveal" data-d="3" href="#" aria-label="Деловое событие: смотреть видео">
+          <span class="frame ph"><span>07-03</span><span class="play"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></span></span>
+          <span class="cap">Деловое событие<span>Нарезка</span></span>
+        </a>
+        <a class="vcard reveal" data-d="1" href="#" aria-label="Выпускной: смотреть видео">
+          <span class="frame ph"><span>07-04</span><span class="play"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></span></span>
+          <span class="cap">Выпускной<span>Нарезка</span></span>
+        </a>
+        <a class="vcard reveal" data-d="2" href="#" aria-label="Городское событие: смотреть видео">
+          <span class="frame ph"><span>07-05</span><span class="play"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></span></span>
+          <span class="cap">Городское событие<span>Нарезка</span></span>
+        </a>
+        <a class="vcard reveal" data-d="3" href="#" aria-label="Показ и эфир: смотреть видео">
+          <span class="frame ph"><span>07-06</span><span class="play"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></span></span>
+          <span class="cap">Показ и эфир<span>Нарезка</span></span>
+        </a>
       </div>
+      <p class="rev-note reveal">Все ролики открываются на YouTube в новой вкладке.</p>
     </div>
   </section>
 
@@ -812,7 +959,8 @@ footer.site{
             <a class="way" href="https://t.me/alexeykalinin039"><span>Telegram</span><span class="k">@alexeykalinin039</span></a>
             <a class="way" href="tel:+79118621039"><span>+7 911 862-10-39</span><span class="k">Телефон · WhatsApp · MAX</span></a>
             <a class="way" href="mailto:alex.kalinin039@gmail.com"><span>alex.kalinin039@gmail.com</span><span class="k">Почта</span></a>
-            <a class="way" href="https://instagram.com/iam_alexeykalinin"><span>iam_alexeykalinin</span><span class="k">Instagram · VK · YouTube · Rutube</span></a>
+            <a class="way" href="https://www.instagram.com/iam_alexeykalinin/" target="_blank" rel="noopener"><span>Instagram</span><span class="k">@iam_alexeykalinin</span></a>
+            <a class="way" href="https://youtube.com/@iam_alexeykalinin" target="_blank" rel="noopener"><span>YouTube</span><span class="k">@iam_alexeykalinin</span></a>
           </div>
         </div>
         <div class="reveal" data-d="2">
@@ -832,14 +980,28 @@ footer.site{
 
 </main>
 
-<footer class="site grainy">
+<footer class="site">
   <div class="f-glow" aria-hidden="true"></div>
   <div class="wrap f-inner">
-    <div class="f-mark" aria-hidden="true">АК</div>
-    <div class="foot">
-      <div><a href="#top" style="color:var(--paper)">Алексей Калинин</a><br>Ведущий мероприятий<br>Калининград и выезды</div>
-      <div><a href="#formats">Форматы</a><br><a href="#prices">Цены</a><br><a href="#process">Как проходит работа</a><br><a href="#faq">Вопросы</a></div>
-      <div><a href="https://t.me/alexeykalinin039">Telegram</a><br><a href="https://instagram.com/iam_alexeykalinin">Instagram</a><br><a href="https://vk.ru/iam_alexeykalinin">VK</a><br><a href="https://youtube.com/@iam_alexeykalinin">YouTube</a></div>
+    <div class="f-top">
+      <div class="f-brand">
+        <div class="f-mark" aria-hidden="true">АК</div>
+        <p class="f-tag"><a href="#top">Алексей Калинин</a><br>Ведущий мероприятий<br>Калининград и выезды</p>
+      </div>
+      <nav class="foot" aria-label="Подвал">
+        <div>
+          <p class="f-h">Разделы</p>
+          <a href="#formats">Форматы</a><br><a href="#prices">Цены</a><br><a href="#process">Как проходит работа</a><br><a href="#faq">Вопросы</a>
+        </div>
+        <div>
+          <p class="f-h">Связаться</p>
+          <a href="https://t.me/alexeykalinin039">Telegram</a><br><a href="tel:+79118621039">+7 911 862-10-39</a><br><a href="mailto:alex.kalinin039@gmail.com">Почта</a>
+        </div>
+        <div>
+          <p class="f-h">Соцсети</p>
+          <a href="https://www.instagram.com/iam_alexeykalinin/" target="_blank" rel="noopener">Instagram</a><br><a href="https://youtube.com/@iam_alexeykalinin" target="_blank" rel="noopener">YouTube</a><br><a href="https://vk.com/iam_alexeykalinin" target="_blank" rel="noopener">VK</a>
+        </div>
+      </nav>
     </div>
     <p class="legal">
       ИП Калинин Алексей Владиславович · ИНН 390517897343<br>
@@ -848,6 +1010,22 @@ footer.site{
     </p>
   </div>
 </footer>
+
+<div class="lb" id="lightbox" role="dialog" aria-modal="true" aria-label="Отзыв" hidden>
+  <button type="button" class="lb-close" id="lbClose" aria-label="Закрыть">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg>
+  </button>
+  <figure class="lb-fig" id="lbFig">
+    <button type="button" class="lb-btn lb-prev" id="lbPrev" aria-label="Предыдущий отзыв">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+    </button>
+    <div class="lb-ph" id="lbBody"><span>06-01</span></div>
+    <figcaption class="lb-cap" id="lbCap"><b>Имя</b> · формат, месяц</figcaption>
+    <button type="button" class="lb-btn lb-next" id="lbNext" aria-label="Следующий отзыв">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+    </button>
+  </figure>
+</div>
 
 <script>
 (function(){
@@ -905,6 +1083,61 @@ footer.site{
       requestAnimationFrame(loop);
     })();
   }
+
+  /* лайтбокс отзывов */
+  (function(){
+    var lb = document.getElementById('lightbox');
+    if(!lb) return;
+    var cards = Array.prototype.slice.call(document.querySelectorAll('.rev'));
+    if(!cards.length) return;
+    var body = document.getElementById('lbBody'),
+        cap  = document.getElementById('lbCap'),
+        last = null, idx = 0;
+
+    function render(i){
+      idx = (i + cards.length) % cards.length;
+      var c = cards[idx];
+      var img = c.querySelector('img');
+      if(img){
+        body.outerHTML = '<img id="lbBody" alt="">';
+        body = document.getElementById('lbBody');
+        body.src = img.currentSrc || img.src;
+        body.alt = img.alt || 'Отзыв';
+      } else {
+        body.outerHTML = '<div class="lb-ph" id="lbBody"><span></span></div>';
+        body = document.getElementById('lbBody');
+        body.firstChild.textContent = c.getAttribute('data-code') || '';
+      }
+      cap.innerHTML = '';
+      var b = document.createElement('b');
+      b.textContent = c.getAttribute('data-name') || '';
+      cap.appendChild(b);
+      cap.appendChild(document.createTextNode(' · ' + (c.getAttribute('data-info') || '')));
+    }
+    function open(i){
+      last = document.activeElement;
+      render(i);
+      lb.hidden = false; lb.classList.add('is-open');
+      document.body.style.overflow = 'hidden';
+      document.getElementById('lbClose').focus();
+    }
+    function close(){
+      lb.classList.remove('is-open'); lb.hidden = true;
+      document.body.style.overflow = '';
+      if(last && last.focus) last.focus();
+    }
+    cards.forEach(function(c, i){ c.addEventListener('click', function(){ open(i); }); });
+    document.getElementById('lbClose').addEventListener('click', close);
+    document.getElementById('lbPrev').addEventListener('click', function(){ render(idx - 1); });
+    document.getElementById('lbNext').addEventListener('click', function(){ render(idx + 1); });
+    lb.addEventListener('click', function(e){ if(e.target === lb) close(); });
+    document.addEventListener('keydown', function(e){
+      if(lb.hidden) return;
+      if(e.key === 'Escape') close();
+      else if(e.key === 'ArrowLeft') render(idx - 1);
+      else if(e.key === 'ArrowRight') render(idx + 1);
+    });
+  })();
 })();
 </script>
 </body>
