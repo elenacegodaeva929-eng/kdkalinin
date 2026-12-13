@@ -271,9 +271,22 @@ p{margin:0 0 var(--sp-3);max-width:64ch}
 .nope li::before{content:"—";color:var(--beam);opacity:.8;flex:0 0 auto}
 
 /* ---------- фото ---------- */
+/* цвет: по умолчанию кадр обесцвечен, цвет возвращается при наведении
+   или когда карточка в фокусе на телефоне. Кадры с классом in-color цветные всегда. */
 .shot{position:relative;overflow:hidden;background:var(--ink-2)}
-.shot img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease)}
+.shot img,.format .thumb img{
+  width:100%;height:100%;object-fit:cover;
+  filter:grayscale(1) contrast(1.02);
+  transition:transform .8s var(--ease),filter .7s var(--ease);
+}
 .shot:hover img{transform:scale(1.04)}
+.hoverable .shot:hover img,
+.hoverable .format:hover .thumb img,
+.shot.is-live img,
+.in-color img{filter:grayscale(0) contrast(1)}
+.color-hint{margin-top:var(--sp-3);font-size:13px;color:var(--muted);display:none}
+.hoverable .color-hint{display:block}
+@media(prefers-reduced-motion:reduce){.shot img,.format .thumb img{transition:none}}
 .r-portrait{aspect-ratio:3/4}.r-tall{aspect-ratio:2/3}
 .r-wide{aspect-ratio:16/9}.r-square{aspect-ratio:1/1}.r-43{aspect-ratio:4/3}
 .ph{
@@ -396,26 +409,42 @@ p{margin:0 0 var(--sp-3);max-width:64ch}
 .car-track > *{scroll-snap-align:start}
 @media(prefers-reduced-motion:reduce){.car-track{scroll-behavior:auto}}
 
-/* отзывы: 4 в кадре на десктопе */
-.car-rev .car-track{grid-auto-columns:calc((100% - 12px) / 1.6)}
-@media(min-width:560px){.car-rev .car-track{grid-auto-columns:calc((100% - 24px) / 2.4);gap:12px}}
-@media(min-width:900px){.car-rev .car-track{grid-auto-columns:calc((100% - 42px) / 4);gap:14px}}
+/* отзывы: карточки-сообщения */
+.car-rev .car-track{grid-auto-columns:calc(100% - 44px);align-items:stretch}
+@media(min-width:620px){.car-rev .car-track{grid-auto-columns:calc((100% - 28px) / 2);gap:14px}}
+@media(min-width:1040px){.car-rev .car-track{grid-auto-columns:calc((100% - 32px) / 3);gap:16px}}
 .rev{
-  display:block;width:100%;padding:0;margin:0;cursor:pointer;font:inherit;color:inherit;text-align:left;
-  border:1px solid var(--line-2);border-radius:14px;overflow:hidden;background:var(--ink-2);
+  display:flex;flex-direction:column;width:100%;height:340px;margin:0;cursor:pointer;
+  font:inherit;color:inherit;text-align:left;
+  padding:var(--sp-6) var(--sp-6) var(--sp-4);
+  border:1px solid var(--line-2);border-radius:18px;overflow:hidden;
+  background:linear-gradient(180deg, rgba(242,239,233,.045), rgba(242,239,233,.015));
   transition:border-color .3s var(--ease),transform .4s var(--ease),box-shadow .4s var(--ease);
 }
-.rev:hover,.rev:focus-visible{border-color:var(--line);transform:translateY(-3px);box-shadow:0 14px 34px rgba(0,0,0,.45)}
-.rev .frame{position:relative;aspect-ratio:4/3;overflow:hidden;background:var(--ink-2)}
-.rev .frame img{width:100%;height:100%;object-fit:cover;object-position:top center}
-.rev .frame.ph{border:0;border-radius:0;font-size:9px;letter-spacing:.1em;padding:8px}
-.rev .frame::after{
-  content:"";position:absolute;inset:0;opacity:0;transition:opacity .3s var(--ease);
-  background:linear-gradient(180deg, transparent 45%, rgba(0,0,0,.55));
+.rev:hover,.rev:focus-visible{border-color:var(--line);transform:translateY(-3px);box-shadow:0 16px 38px rgba(0,0,0,.45)}
+.rev::before{
+  content:"«";font-family:var(--display);font-size:40px;line-height:.6;color:var(--beam);
+  opacity:.55;display:block;margin-bottom:12px;flex:0 0 auto;
 }
-.rev:hover .frame::after{opacity:1}
-.rev .cap{display:flex;justify-content:space-between;gap:8px;padding:9px 11px 11px;font-size:11px;color:var(--muted);line-height:1.35}
-.rev .cap b{color:var(--paper);font-weight:500}
+.rev-body{
+  position:relative;flex:1 1 auto;overflow:hidden;
+  font-size:15px;line-height:1.55;color:#D2CEC6;
+  -webkit-mask-image:linear-gradient(180deg,#000 72%,transparent 100%);
+  mask-image:linear-gradient(180deg,#000 72%,transparent 100%);
+}
+.rev-md .rev-body{font-size:18px;line-height:1.5}
+.rev-lg .rev-body{font-size:21px;line-height:1.45;letter-spacing:-.01em}
+.rev-xl .rev-body{font-size:25px;line-height:1.35;letter-spacing:-.015em;color:var(--paper)}
+@media(max-width:559px){.rev-md .rev-body{font-size:17px}.rev-lg .rev-body{font-size:19px}.rev-xl .rev-body{font-size:21px}}
+.rev-body .p{display:block}
+.rev-body .p + .p{margin-top:10px}
+.rev-by{
+  flex:0 0 auto;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;
+  margin-top:var(--sp-4);padding-top:14px;border-top:1px solid var(--line-2);
+  font-size:13px;color:var(--muted);
+}
+.rev-by b{color:var(--paper);font-weight:500;font-size:14px}
+@media(max-width:559px){.rev{height:300px;padding:var(--sp-4) var(--sp-4) 14px}.rev-body{font-size:14.5px}}
 .rev-note{margin-top:var(--sp-4);font-size:13px;color:var(--muted)}
 
 /* лайтбокс для отзывов */
@@ -426,10 +455,16 @@ p{margin:0 0 var(--sp-3);max-width:64ch}
 .lb[open],.lb.is-open{display:flex}
 .lb-fig{position:relative;max-width:min(92vw,760px);max-height:88vh;display:flex;flex-direction:column;gap:12px}
 .lb-fig img{max-height:76vh;width:auto;border-radius:14px;border:1px solid var(--line-2);object-fit:contain}
-.lb-ph{
-  width:min(86vw,560px);aspect-ratio:4/3;border-radius:14px;border:1px solid var(--line-2);background:var(--ink-2);
-  display:flex;align-items:center;justify-content:center;color:#6A6762;font-size:12px;letter-spacing:.14em;text-transform:uppercase;
+.lb-text{
+  width:min(88vw,620px);max-height:68vh;overflow-y:auto;
+  border-radius:18px;border:1px solid var(--line-2);background:var(--ink-2);
+  padding:var(--sp-8) var(--sp-6);color:#E3DFD7;font-size:17px;line-height:1.62;
 }
+.lb-text .p{display:block}
+.lb-text .p + .p{margin-top:14px}
+.lb-text::before{content:"«";font-family:var(--display);font-size:44px;line-height:.6;color:var(--beam);opacity:.55;display:block;margin-bottom:16px}
+.lb-by{margin:0;text-align:center;font-size:14px;color:var(--muted)}
+.lb-by b{color:var(--paper);font-weight:500}
 .lb-cap{color:var(--muted);font-size:14px;text-align:center}
 .lb-cap b{color:var(--paper);font-weight:500}
 .lb-btn{
@@ -446,13 +481,9 @@ p{margin:0 0 var(--sp-3);max-width:64ch}
 .lb-close:hover{border-color:var(--paper)}
 
 /* фотографии: сетка на десктопе, карусель на телефоне */
-@media(min-width:720px){
-  .car-photo .car-track{display:grid;grid-auto-flow:row;grid-template-columns:repeat(3,1fr);gap:var(--sp-4);overflow:visible}
-  .car-photo .car-head{display:none}
-}
-@media(max-width:719px){
-  .car-photo .car-track{grid-auto-columns:calc((100% - 12px) / 1.25)}
-}
+.car-photo .car-track{grid-auto-columns:calc((100% - 12px) / 1.2)}
+@media(min-width:620px){.car-photo .car-track{grid-auto-columns:calc((100% - 26px) / 2.2);gap:14px}}
+@media(min-width:1040px){.car-photo .car-track{grid-auto-columns:calc((100% - 32px) / 3);gap:16px}}
 
 /* ---------- видео ---------- */
 .v-main{position:relative;border-radius:18px;overflow:hidden;margin-top:var(--sp-8);text-decoration:none}
@@ -466,11 +497,11 @@ p{margin:0 0 var(--sp-3);max-width:64ch}
   transition:border-color .3s var(--ease),transform .4s var(--ease)
 }
 .vcard:hover{border-color:var(--line);transform:translateY(-3px)}
-.vcard .frame{position:relative;aspect-ratio:16/9;overflow:hidden}
+.vcard .frame{display:block;position:relative;aspect-ratio:16/9;overflow:hidden}
 .vcard .frame.ph{border:0;border-radius:0;font-size:9px;letter-spacing:.1em;padding:0}
 .vcard .frame.ph>span:first-child{position:absolute;top:9px;left:11px;max-width:none}
 .vcard .frame img{width:100%;height:100%;object-fit:cover}
-.vcard .cap{padding:11px 13px 13px;font-size:13px}
+.vcard .cap{display:block;padding:11px 13px 13px;font-size:13px}
 .vcard .cap span{display:block;color:var(--muted);font-size:11px;letter-spacing:.1em;text-transform:uppercase;margin-top:3px}
 .play{
   position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
@@ -702,7 +733,7 @@ footer.site{
           </ul>
           <p class="dim" style="margin-top:var(--sp-6)">Могу быть серьёзным при выступлении с первыми лицами и в доску своим на вечеринке. Всё остальное подстраивается под вас: презентации, интерактивы, сценарий.</p>
         </div>
-        <div class="ph r-portrait reveal" data-d="2"><span>02-01 вертикальный кадр, 3:4</span></div>
+        <div class="shot r-portrait reveal" data-d="2" style="border-radius:20px"><img src="img/02-01.webp" alt="Портрет Алексея Калинина" loading="lazy"></div>
       </div>
     </div>
   </section>
@@ -716,7 +747,7 @@ footer.site{
       <div class="formats">
         <div class="format reveal">
           <div class="idx">01</div>
-          <div class="thumb ph"><span>03-01 свадьба</span></div>
+          <div class="thumb shot"><img src="img/03-01.webp" alt="Выездная церемония на свадьбе" loading="lazy"></div>
           <div class="txt">
             <h3>Свадьбы</h3>
             <p>Велком, выездная церемония и банкет.</p>
@@ -724,7 +755,7 @@ footer.site{
         </div>
         <div class="format reveal">
           <div class="idx">02</div>
-          <div class="thumb ph"><span>03-02 корпоратив</span></div>
+          <div class="thumb shot"><img src="img/03-02.webp" alt="Ведение корпоративного вечера в банкетном зале" loading="lazy"></div>
           <div class="txt">
             <h3>Корпоративы</h3>
             <p>От камерных отделов до тысячных залов: Тойота, Газпром, DNS, SPAR, VICI.</p>
@@ -732,7 +763,7 @@ footer.site{
         </div>
         <div class="format reveal">
           <div class="idx">03</div>
-          <div class="thumb ph"><span>03-03 деловое</span></div>
+          <div class="thumb shot"><img src="img/03-03.webp" alt="Модерация делового события" loading="lazy"></div>
           <div class="txt">
             <h3>Деловые события и MICE</h3>
             <p>Конференции, гала-ужины, открытия, модерация.</p>
@@ -740,7 +771,7 @@ footer.site{
         </div>
         <div class="format reveal">
           <div class="idx">04</div>
-          <div class="thumb ph"><span>03-04 частное</span></div>
+          <div class="thumb shot"><img src="img/03-04.webp" alt="Частное событие с фотозоной" loading="lazy"></div>
           <div class="txt">
             <h3>Частные события</h3>
             <p>Дни рождения, юбилеи, вечеринки. Часть проектов под NDA.</p>
@@ -748,7 +779,7 @@ footer.site{
         </div>
         <div class="format reveal">
           <div class="idx">05</div>
-          <div class="thumb ph"><span>03-05 город</span></div>
+          <div class="thumb shot"><img src="img/03-05.webp" alt="Ведение события на открытой площадке" loading="lazy"></div>
           <div class="txt">
             <h3>Городские мероприятия</h3>
             <p>Масленица, День города, фестивали, открытия ЖК. Опыт работы на 1000+ человек.</p>
@@ -756,7 +787,7 @@ footer.site{
         </div>
         <div class="format reveal">
           <div class="idx">06</div>
-          <div class="thumb ph"><span>03-06 эфир</span></div>
+          <div class="thumb shot"><img src="img/03-06.webp" alt="Ведущий берёт интервью с микрофоном" loading="lazy"></div>
           <div class="txt">
             <h3>Эфиры и показы</h3>
             <p>Модельные показы Karl Lagerfeld и Coccinelle, прямые эфиры, встречи со звёздами.</p>
@@ -764,7 +795,7 @@ footer.site{
         </div>
         <div class="format reveal">
           <div class="idx">07</div>
-          <div class="thumb ph"><span>03-07 под ключ</span></div>
+          <div class="thumb shot"><img src="img/03-07.webp" alt="Площадка мероприятия, организованного под ключ" loading="lazy"></div>
           <div class="txt">
             <h3>Мероприятие под ключ</h3>
             <p>Собираю команду и беру на себя всё: площадку, технику, артистов, декор, тайминг и сам вечер. Вам остаётся прийти и быть гостем. 10% от бюджета, минимум 200 000 ₽.</p>
@@ -860,7 +891,7 @@ footer.site{
     <div class="wrap">
       <p class="label reveal"><span class="n">06</span> Отзывы</p>
       <h2 class="reveal">Что пишут после события</h2>
-      <p class="lede reveal" data-d="1">Скриншоты переписок без правок. Нажмите на любой, чтобы прочитать целиком.</p>
+      <p class="lede reveal" data-d="1">Сообщения после мероприятий, без правок. Нажмите на карточку, чтобы прочитать целиком.</p>
       <div class="car car-rev">
         <div class="car-head">
           <span class="car-count"><span data-count-cur>1</span> / 17</span>
@@ -874,74 +905,74 @@ footer.site{
         </div>
         </div>
         <div class="car-track">
-        <button type="button" class="rev reveal" data-i="0" data-code="06-01" data-name="Имя" data-info="формат, месяц">
-          <span class="frame ph"><span>06-01</span></span>
-          <span class="cap"><b>Имя</b><span>формат, месяц</span></span>
-        </button>
-        <button type="button" class="rev reveal" data-i="1" data-code="06-02" data-name="Имя" data-info="формат, месяц">
-          <span class="frame ph"><span>06-02</span></span>
-          <span class="cap"><b>Имя</b><span>формат, месяц</span></span>
-        </button>
-        <button type="button" class="rev reveal" data-i="2" data-code="06-03" data-name="Имя" data-info="формат, месяц">
-          <span class="frame ph"><span>06-03</span></span>
-          <span class="cap"><b>Имя</b><span>формат, месяц</span></span>
-        </button>
-        <button type="button" class="rev reveal" data-i="3" data-code="06-04" data-name="Имя" data-info="формат, месяц">
-          <span class="frame ph"><span>06-04</span></span>
-          <span class="cap"><b>Имя</b><span>формат, месяц</span></span>
-        </button>
-        <button type="button" class="rev reveal" data-i="4" data-code="06-05" data-name="Имя" data-info="формат, месяц">
-          <span class="frame ph"><span>06-05</span></span>
-          <span class="cap"><b>Имя</b><span>формат, месяц</span></span>
-        </button>
-        <button type="button" class="rev reveal" data-i="5" data-code="06-06" data-name="Имя" data-info="формат, месяц">
-          <span class="frame ph"><span>06-06</span></span>
-          <span class="cap"><b>Имя</b><span>формат, месяц</span></span>
-        </button>
-        <button type="button" class="rev reveal" data-i="6" data-code="06-07" data-name="Имя" data-info="формат, месяц">
-          <span class="frame ph"><span>06-07</span></span>
-          <span class="cap"><b>Имя</b><span>формат, месяц</span></span>
-        </button>
-        <button type="button" class="rev reveal" data-i="7" data-code="06-08" data-name="Имя" data-info="формат, месяц">
-          <span class="frame ph"><span>06-08</span></span>
-          <span class="cap"><b>Имя</b><span>формат, месяц</span></span>
-        </button>
-        <button type="button" class="rev reveal" data-i="8" data-code="06-09" data-name="Имя" data-info="формат, месяц">
-          <span class="frame ph"><span>06-09</span></span>
-          <span class="cap"><b>Имя</b><span>формат, месяц</span></span>
-        </button>
-        <button type="button" class="rev reveal" data-i="9" data-code="06-10" data-name="Имя" data-info="формат, месяц">
-          <span class="frame ph"><span>06-10</span></span>
-          <span class="cap"><b>Имя</b><span>формат, месяц</span></span>
-        </button>
-        <button type="button" class="rev reveal" data-i="10" data-code="06-11" data-name="Имя" data-info="формат, месяц">
-          <span class="frame ph"><span>06-11</span></span>
-          <span class="cap"><b>Имя</b><span>формат, месяц</span></span>
-        </button>
-        <button type="button" class="rev reveal" data-i="11" data-code="06-12" data-name="Имя" data-info="формат, месяц">
-          <span class="frame ph"><span>06-12</span></span>
-          <span class="cap"><b>Имя</b><span>формат, месяц</span></span>
-        </button>
-        <button type="button" class="rev reveal" data-i="12" data-code="06-13" data-name="Имя" data-info="формат, месяц">
-          <span class="frame ph"><span>06-13</span></span>
-          <span class="cap"><b>Имя</b><span>формат, месяц</span></span>
-        </button>
-        <button type="button" class="rev reveal" data-i="13" data-code="06-14" data-name="Имя" data-info="формат, месяц">
-          <span class="frame ph"><span>06-14</span></span>
-          <span class="cap"><b>Имя</b><span>формат, месяц</span></span>
-        </button>
-        <button type="button" class="rev reveal" data-i="14" data-code="06-15" data-name="Имя" data-info="формат, месяц">
-          <span class="frame ph"><span>06-15</span></span>
-          <span class="cap"><b>Имя</b><span>формат, месяц</span></span>
-        </button>
-        <button type="button" class="rev reveal" data-i="15" data-code="06-16" data-name="Имя" data-info="формат, месяц">
-          <span class="frame ph"><span>06-16</span></span>
-          <span class="cap"><b>Имя</b><span>формат, месяц</span></span>
-        </button>
-        <button type="button" class="rev reveal" data-i="16" data-code="06-17" data-name="Имя" data-info="формат, месяц">
-          <span class="frame ph"><span>06-17</span></span>
-          <span class="cap"><b>Имя</b><span>формат, месяц</span></span>
-        </button>
+          <button type="button" class="rev reveal" data-i="0" data-who="Лена" data-meta="">
+            <span class="rev-body"><span class="p">Ребята, мы хотим вас поблагодарить! Хотя я уверена, что после каждого мероприятия, которое вы вели, вы получаете кучу благодарностей и восторженных отзывов.</span><span class="p">Мне кажется, это было просто идеально, прям тотальный мэтч. Как же я рада, что именно вы помогли сделать этот вечер таким волшебным. Абсолютно КАЖДЫЙ гость сказал, что ведущий был просто супер, не было ни нудно, ни скучно, ни затянуто, всё было легко, весело и по-настоящему, и что ведущий уделил внимание каждому гостю.</span><span class="p">Лёша, тебе просто огромный респект за то, как ты умеешь сделать так, чтобы каждый человек чувствовал себя твоим корешем! Это невероятный талант.</span></span>
+            <span class="rev-by"><b>Лена</b></span>
+          </button>
+          <button type="button" class="rev reveal" data-i="1" data-who="Арина" data-meta="">
+            <span class="rev-body"><span class="p">Ребята, привет! Хочу ещё раз вас поблагодарить за наш праздник. Это было потрясающе, вся команда потрясающая! Лёша, отдельное спасибо, абсолютно все наши родственники в восторге, было супер комфортно, весело, легко, просто огонь.</span><span class="p">Очень жаль, что всё нельзя повторить ещё раз, думаем об этом последние пару дней. Просто лучший день в нашей жизни.</span></span>
+            <span class="rev-by"><b>Арина</b></span>
+          </button>
+          <button type="button" class="rev reveal" data-i="2" data-who="Даша" data-meta="свадьба, 21 августа">
+            <span class="rev-body"><span class="p">Ребята, привет! Хотим вас поблагодарить за вчерашний вечер. Кто бы что ни говорил, но ведущий и диджей — это такая же неотъемлемая часть крутой свадьбы, как и невеста с женихом!</span><span class="p">Спасибо, что сделали этот вечер таким крутым, весёлым и незабываемым. Вы превзошли все наши ожидания! Вы сделали так, что мы ни разу не пожалели, что решили сыграть свадьбу. Вы крутые!</span></span>
+            <span class="rev-by"><b>Даша</b><span>свадьба, 21 августа</span></span>
+          </button>
+          <button type="button" class="rev reveal" data-i="3" data-who="Гость мероприятия" data-meta="">
+            <span class="rev-body"><span class="p">О ведущем можно сказать одно: он настоящий мастер своего дела!</span><span class="p">Этот парень тонко чувствовал публику, словно дышал с ней в унисон. Он безупречно знал, когда нужно сказать, а когда дать паузу, и мгновенно улавливал все нюансы настроения аудитории, точно зная, что и от кого нужно было услышать. Максимально гибкий, невероятно обаятельный и по-настоящему приятный человек. Он удерживал внимание каждого до самой последней секунды, не отпуская публику ни на минуту!</span></span>
+            <span class="rev-by"><b>Гость мероприятия</b></span>
+          </button>
+          <button type="button" class="rev reveal" data-i="4" data-who="Свадьба" data-meta="31 августа">
+            <span class="rev-body"><span class="p">Всем доброе утро! Мы хотим поблагодарить каждого, кто был причастен к нашей свадьбе. Мы в восторге, как и абсолютно каждый гость. Я уверен, что такой праздник все запомнят на всю жизнь, и без вас этого бы всего не получилось.</span><span class="p">Спасибо тебе и твоей команде! Ты правда сияешь и озаряешь людей своей душой и любовью к своему делу. Отдельная благодарность за потрясающий свет и музыку.</span></span>
+            <span class="rev-by"><b>Свадьба</b><span>31 августа</span></span>
+          </button>
+          <button type="button" class="rev rev-md reveal" data-i="5" data-who="Невеста" data-meta="">
+            <span class="rev-body"><span class="p">Когда ты решил, что будешь проводить мою свадьбу, я не думала, что это пройдёт именно так.</span><span class="p">Ты подарил нам замечательный праздник, праздник, который запомнится на всю жизнь. Ты объединил всех. Мы не думали, что получится настоящий семейный праздник.</span><span class="p">Ты сделал две семьи одной.</span></span>
+            <span class="rev-by"><b>Невеста</b></span>
+          </button>
+          <button type="button" class="rev reveal" data-i="6" data-who="Гостья вечера" data-meta="">
+            <span class="rev-body"><span class="p">Ребята, вы такие крутые! Мы когда посмотрели на часы, было где-то 20:30, мы прям расстроились, потому что оставалось пара часов, а хотелось ещё и ещё.</span><span class="p">Спасибо, что делаете счастливых людей ещё более счастливыми. Вы настоящие таланты, удачи вам, больше классных проектов и только самых лучших клиентов, которые так же как и мы будут в восторге ходить ещё много-много дней после мероприятия.</span></span>
+            <span class="rev-by"><b>Гостья вечера</b></span>
+          </button>
+          <button type="button" class="rev rev-md reveal" data-i="7" data-who="Корпоратив" data-meta="">
+            <span class="rev-body"><span class="p">Ну, что сказать? Было мощно, круто! Алексей, вы лучший! Весь корпоратив вспоминается с улыбкой. Вы сделали наш вечер, наш праздник тёплым, душевным, очень весёлым и позитивным! Все получили огромное удовольствие. Спасибо за чудесный праздник, удивительный вечер!</span></span>
+            <span class="rev-by"><b>Корпоратив</b></span>
+          </button>
+          <button type="button" class="rev rev-lg reveal" data-i="8" data-who="Семейное торжество" data-meta="">
+            <span class="rev-body"><span class="p">Лёша, привет! Хотела бы от всей нашей семьи поблагодарить тебя и твою команду за такой роскошный вечер! Настроение было на высоте. Спасибо большое!</span></span>
+            <span class="rev-by"><b>Семейное торжество</b></span>
+          </button>
+          <button type="button" class="rev reveal" data-i="9" data-who="Корпоратив" data-meta="">
+            <span class="rev-body"><span class="p">Ведущий в этом году был прям пушка, очень понравился. Энергичный, драйвовый, активно взаимодействовал с людьми, приятный голос, в какие-то моменты я подмечал, что он сам кайфовал от вечера.</span><span class="p">Ну и для себя лично я отметил, что он не перепутал отчество Алексея Ростиславовича, в отличие от ведущего в прошлом году.</span></span>
+            <span class="rev-by"><b>Корпоратив</b></span>
+          </button>
+          <button type="button" class="rev rev-md reveal" data-i="10" data-who="Корпоратив" data-meta="">
+            <span class="rev-body"><span class="p">Ведущий в этот раз просто отличный, лучший за последнее время! Всё весело, современно, активно, без напряга. Всех задействовал, никого не заставлял, молодец одним словом.</span></span>
+            <span class="rev-by"><b>Корпоратив</b></span>
+          </button>
+          <button type="button" class="rev rev-lg reveal" data-i="11" data-who="Корпоратив" data-meta="">
+            <span class="rev-body"><span class="p">Ведущий супер, конкурсы незатянутые, хорошо чувствовал публику. Вообще, это лучший корпоратив!</span></span>
+            <span class="rev-by"><b>Корпоратив</b></span>
+          </button>
+          <button type="button" class="rev rev-lg reveal" data-i="12" data-who="Банкет" data-meta="">
+            <span class="rev-body"><span class="p">Отличный ведущий, ненавязчивый, плавно вёл программу. Не было желания сбежать. Сама программа хорошо встроена в банкет. Было интересно.</span></span>
+            <span class="rev-by"><b>Банкет</b></span>
+          </button>
+          <button type="button" class="rev rev-lg reveal" data-i="13" data-who="Гость мероприятия" data-meta="">
+            <span class="rev-body"><span class="p">Ведущий понравился. Конкурсы отличные: не избито, не банально. Не тащил из-за столов тех, кто не хотел.</span></span>
+            <span class="rev-by"><b>Гость мероприятия</b></span>
+          </button>
+          <button type="button" class="rev rev-xl reveal" data-i="14" data-who="Корпоратив" data-meta="">
+            <span class="rev-body"><span class="p">Бухгалтерия в восторге от ведущего.</span></span>
+            <span class="rev-by"><b>Корпоратив</b></span>
+          </button>
+          <button type="button" class="rev rev-xl reveal" data-i="15" data-who="Гость мероприятия" data-meta="">
+            <span class="rev-body"><span class="p">Можешь, пожалуйста, поделиться контактом ведущего?</span></span>
+            <span class="rev-by"><b>Гость мероприятия</b></span>
+          </button>
+          <button type="button" class="rev rev-xl reveal" data-i="16" data-who="Вадим" data-meta="">
+            <span class="rev-body"><span class="p">Всё норм. Хороший ведущий, весёлый.</span></span>
+            <span class="rev-by"><b>Вадим</b></span>
+          </button>
         </div>
       </div>
     </div>
@@ -990,9 +1021,10 @@ footer.site{
     <div class="wrap">
       <p class="label reveal"><span class="n">08</span> Фотографии</p>
       <h2 class="reveal">В моменте</h2>
+      <p class="color-hint reveal">Наведите на кадр, чтобы увидеть его в цвете.</p>
       <div class="car car-photo">
         <div class="car-head">
-          <span class="car-count">Листайте</span>
+          <span class="car-count"><span data-count-cur>1</span> / 13</span>
         <div class="car-nav">
           <button type="button" class="car-btn" data-prev aria-label="Назад">
             <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
@@ -1003,9 +1035,19 @@ footer.site{
         </div>
         </div>
         <div class="car-track">
-          <div class="ph r-portrait reveal" data-d="1" style="border-radius:16px"><span>08-01</span></div>
-          <div class="ph r-portrait reveal" data-d="2" style="border-radius:16px"><span>08-02</span></div>
-          <div class="ph r-portrait reveal" data-d="3" style="border-radius:16px"><span>08-03</span></div>
+          <div class="shot r-portrait reveal" data-d="1" style="border-radius:16px"><img src="img/08-01.webp" alt="Ведущий в луче прожектора" loading="lazy"></div>
+          <div class="shot r-portrait reveal" data-d="2" style="border-radius:16px"><img src="img/08-02.webp" alt="Ведущий смеётся во время вечера" loading="lazy"></div>
+          <div class="shot r-portrait reveal" data-d="3" style="border-radius:16px"><img src="img/08-03.webp" alt="Ведущий на выездной церемонии" loading="lazy"></div>
+          <div class="shot r-portrait reveal" data-d="1" style="border-radius:16px"><img src="img/08-04.webp" alt="Зал на ногах во время вечера" loading="lazy"></div>
+          <div class="shot r-portrait reveal" data-d="2" style="border-radius:16px"><img src="img/08-05.webp" alt="Велком-зона перед началом" loading="lazy"></div>
+          <div class="shot r-portrait reveal" data-d="3" style="border-radius:16px"><img src="img/08-06.webp" alt="Ведущий на вечеринке" loading="lazy"></div>
+          <div class="shot r-portrait reveal" data-d="1" style="border-radius:16px"><img src="img/08-07.webp" alt="Ведущий с диджеем после события" loading="lazy"></div>
+          <div class="shot r-portrait reveal" data-d="2" style="border-radius:16px"><img src="img/08-08.webp" alt="Тематическая вечеринка" loading="lazy"></div>
+          <div class="shot r-portrait reveal" data-d="3" style="border-radius:16px"><img src="img/08-09.webp" alt="Ведущий с микрофоном на церемонии" loading="lazy"></div>
+          <div class="shot r-portrait reveal in-color" data-d="1" style="border-radius:16px"><img src="img/08-10.webp" alt="Невеста с подружками на летней свадьбе" loading="lazy"></div>
+          <div class="shot r-portrait reveal in-color" data-d="2" style="border-radius:16px"><img src="img/08-11.webp" alt="Церемония на побережье в дождь" loading="lazy"></div>
+          <div class="shot r-portrait reveal" data-d="3" style="border-radius:16px"><img src="img/08-12.webp" alt="Ведущий с молодожёнами" loading="lazy"></div>
+          <div class="shot r-portrait reveal" data-d="1" style="border-radius:16px"><img src="img/08-13.webp" alt="Ведущий танцует с гостями" loading="lazy"></div>
         </div>
       </div>
     </div>
@@ -1046,7 +1088,7 @@ footer.site{
           <div class="trait reveal" data-d="2"><h3>Техника и координация</h3><p>Компании-партнёры по техническому обеспечению и пул координаторов.</p></div>
           <div class="trait reveal" data-d="3"><h3>Агентства</h3><p>Chat MICE, Appolonov Studio, Art de Vivre, Фабрика, Buldakova Event, Grand Wedding, Granat, Weiss Wedding, SEREBRO, Weddwork.</p></div>
         </div>
-        <div class="ph r-square reveal" data-d="2" style="border-radius:20px"><span>10-01 квадрат, он с командой или с гостями</span></div>
+        <div class="shot r-square reveal" data-d="2" style="border-radius:20px"><img src="img/10-01.webp" alt="Алексей Калинин и диджей Pulao" loading="lazy"></div>
       </div>
       <div class="venues reveal">
         <h3>Площадки</h3>
@@ -1150,8 +1192,8 @@ footer.site{
     <button type="button" class="lb-btn lb-prev" id="lbPrev" aria-label="Предыдущий отзыв">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
     </button>
-    <div class="lb-ph" id="lbBody"><span>06-01</span></div>
-    <figcaption class="lb-cap" id="lbCap"><b>Имя</b> · формат, месяц</figcaption>
+    <div class="lb-text" id="lbBody"></div>
+    <p class="lb-by" id="lbBy"></p>
     <button type="button" class="lb-btn lb-next" id="lbNext" aria-label="Следующий отзыв">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
     </button>
@@ -1221,29 +1263,19 @@ footer.site{
     if(!lb) return;
     var cards = Array.prototype.slice.call(document.querySelectorAll('.rev'));
     if(!cards.length) return;
-    var body = document.getElementById('lbBody'),
-        cap  = document.getElementById('lbCap'),
-        last = null, idx = 0;
+    var body = document.getElementById('lbBody'), by = document.getElementById('lbBy'), last = null, idx = 0;
 
     function render(i){
       idx = (i + cards.length) % cards.length;
       var c = cards[idx];
-      var img = c.querySelector('img');
-      if(img){
-        body.outerHTML = '<img id="lbBody" alt="">';
-        body = document.getElementById('lbBody');
-        body.src = img.currentSrc || img.src;
-        body.alt = img.alt || 'Отзыв';
-      } else {
-        body.outerHTML = '<div class="lb-ph" id="lbBody"><span></span></div>';
-        body = document.getElementById('lbBody');
-        body.firstChild.textContent = c.getAttribute('data-code') || '';
-      }
-      cap.innerHTML = '';
+      body.innerHTML = c.querySelector('.rev-body').innerHTML;
+      body.scrollTop = 0;
+      var who = c.getAttribute('data-who') || '', meta = c.getAttribute('data-meta') || '';
+      by.innerHTML = '';
       var b = document.createElement('b');
-      b.textContent = c.getAttribute('data-name') || '';
-      cap.appendChild(b);
-      cap.appendChild(document.createTextNode(' · ' + (c.getAttribute('data-info') || '')));
+      b.textContent = who;
+      by.appendChild(b);
+      if(meta) by.appendChild(document.createTextNode(' · ' + meta));
     }
     function open(i){
       last = document.activeElement;
@@ -1367,6 +1399,33 @@ footer.site{
     });
     window.addEventListener('resize', function(){ if(window.innerWidth >= 1040) set(false); });
   })();
+
+  /* цвет на телефоне: кадр в центре карусели и кадры в середине экрана оживают */
+  if(!fine){
+    document.querySelectorAll('.car-photo .car-track').forEach(function(track){
+      function live(){
+        var mid = track.scrollLeft + track.clientWidth / 2, best = null, dist = 1e9;
+        Array.prototype.forEach.call(track.children, function(el){
+          var c = el.offsetLeft + el.offsetWidth / 2, d = Math.abs(c - mid);
+          if(d < dist){ dist = d; best = el; }
+          el.classList.remove('is-live');
+        });
+        if(best) best.classList.add('is-live');
+      }
+      track.addEventListener('scroll', function(){
+        window.clearTimeout(track._c); track._c = window.setTimeout(live, 110);
+      }, {passive:true});
+      window.addEventListener('resize', live);
+      live();
+    });
+    var solo = document.querySelectorAll('#approach .shot, #team .shot');
+    if(solo.length && 'IntersectionObserver' in window){
+      var io2 = new IntersectionObserver(function(es){
+        es.forEach(function(e){ e.target.classList.toggle('is-live', e.intersectionRatio > 0.55); });
+      }, {threshold:[0, 0.55, 1]});
+      solo.forEach(function(el){ io2.observe(el); });
+    }
+  }
 })();
 </script>
 </body>
