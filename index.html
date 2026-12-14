@@ -220,10 +220,7 @@ p{margin:0 0 var(--sp-3);max-width:64ch}
       rgba(11,11,13,.3) 66%, rgba(11,11,13,.72) 84%, rgba(11,11,13,.92) 100%);
   }
   /* текст прижат к низу, чтобы фигура дышала сверху */
-  .hero-inner{padding-top:0;padding-bottom:var(--sp-2)}
-  .hero h1{font-size:clamp(42px,12.4vw,86px);letter-spacing:.005em}
-  .hero-foot{margin-top:var(--sp-4);gap:var(--sp-4)}
-  .hero .eyebrow{margin-bottom:var(--sp-3)}
+
   /* зерно крупнее, слабее и медленнее: на ретине мелкое зерно читается как рябь */
   .grainy::after{background-size:420px 420px;opacity:.08;animation-duration:2.2s}
 }
@@ -669,6 +666,21 @@ footer.site{
   .hero h1 .l i{transform:none}
   .hero-foot,.hero-figure{opacity:1}
 }
+
+/* ===== первый экран на телефоне =====
+   Экран низкий: на лицо остаётся примерно 200 px между меню и текстом.
+   Поэтому текстовый блок ужат по высоте и прижат к низу, кнопки в одну
+   строку, подсказка «листайте» убрана — на телефоне она лишняя. */
+@media(max-width:999px){
+  .hero-inner{padding-top:0;padding-bottom:14px}
+  .hero .eyebrow{margin-bottom:16px;row-gap:1px;line-height:1.5}
+  .hero h1{font-size:clamp(44px,13vw,92px);line-height:.96;letter-spacing:-.015em}
+  .hero-foot{margin-top:20px;gap:18px}
+  .hero-lead{font-size:15.5px;line-height:1.4}
+  .hero-cta{flex-wrap:nowrap;gap:10px}
+  .hero-cta .btn{flex:0 1 auto;white-space:nowrap;padding-left:20px;padding-right:20px}
+  .scroll-hint{display:none}
+}
 </style>
 </head>
 <body>
@@ -710,7 +722,7 @@ footer.site{
   <header class="hero grainy" id="hero">
     <div class="hero-bg">
       <picture>
-        <source media="(max-width:999px)" srcset="img/hero-mobile.webp">
+        <source media="(max-width:999px)" srcset="img/hero-mobile-2.webp">
         <img src="img/hero-crowd.jpg" alt="Алексей Калинин, ведущий мероприятий" fetchpriority="high">
       </picture>
     </div>
@@ -1491,7 +1503,7 @@ footer.site{
    (он заканчивается на /exec). Пока строка пустая, форма
    просто отправляет человека в телеграм.
    =========================================================== */
-var FORM_URL = "https://script.google.com/macros/s/AKfycbyrhd3yCqGE22FXFuDYnWJVsUvGO0Q4oOLu9-t3eMyervRvUHfdjCHmdf1EUggtdDacxQ/exec";
+var FORM_URL = "";
 
 (function(){
   var form = document.getElementById('lead');
