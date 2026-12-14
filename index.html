@@ -186,6 +186,12 @@ p{margin:0 0 var(--sp-3);max-width:64ch}
 /* ---------- первый экран ---------- */
 .hero{min-height:100svh;padding:0;display:flex;align-items:flex-end;position:relative;overflow:hidden;background:#000}
 .hero-lead .since{color:var(--beam);letter-spacing:.04em;white-space:nowrap}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.note a{color:var(--muted);text-decoration:underline;text-underline-offset:3px}
+.note a:hover{color:var(--paper)}
+.note.is-ok{color:var(--beam)}
+.note.is-err{color:#E4A09A}
+#lead.is-sending{opacity:.6;pointer-events:none}
 
 /* 01 В цифрах: без верхнего градиента, ровное продолжение шапки */
 .plain-top{background:none;border-top:0;border-bottom:1px solid var(--line-2)}
@@ -1175,13 +1181,14 @@ footer.site{
           </div>
         </div>
         <div class="reveal" data-d="2">
-          <form onsubmit="event.preventDefault();this.querySelector('.note').textContent='Это черновик: форму подключим к боту и таблице.'">
-            <div class="field"><label for="n">Как вас зовут</label><input id="n" name="name" type="text" autocomplete="name"></div>
-            <div class="field"><label for="c">Телефон или телеграм</label><input id="c" name="contact" type="text"></div>
+          <form id="lead" novalidate>
+            <div class="field"><label for="n">Как вас зовут</label><input id="n" name="name" type="text" autocomplete="name" required></div>
+            <div class="field"><label for="c">Телефон или телеграм</label><input id="c" name="contact" type="text" autocomplete="tel" required></div>
             <div class="field"><label for="d">Дата и формат события</label><input id="d" name="date" type="text" placeholder="12 июля, свадьба на 80 человек"></div>
             <div class="field"><label for="m">Что важно рассказать</label><textarea id="m" name="message" rows="3"></textarea></div>
+            <div class="hp" aria-hidden="true"><label for="hp">Не заполняйте это поле</label><input id="hp" name="company" type="text" tabindex="-1" autocomplete="off"></div>
             <button class="btn btn-primary" type="submit" style="width:100%;justify-content:center">Отправить заявку</button>
-            <p class="note">Нажимая кнопку, вы соглашаетесь с политикой обработки персональных данных.</p>
+            <p class="note">Нажимая кнопку, вы соглашаетесь с <a href="privacy.html">политикой обработки персональных данных</a>.</p>
           </form>
         </div>
       </div>
@@ -1475,6 +1482,73 @@ footer.site{
       solo.forEach(function(el){ io2.observe(el); });
     }
   }
+})();
+</script>
+<script>
+/* ===========================================================
+   ОТПРАВКА ЗАЯВОК
+   Вставьте сюда адрес вашего веб-приложения Google Apps Script
+   (он заканчивается на /exec). Пока строка пустая, форма
+   просто отправляет человека в телеграм.
+   =========================================================== */
+var FORM_URL = "";
+
+(function(){
+  var form = document.getElementById('lead');
+  if(!form) return;
+  var note = form.querySelector('.note');
+  var base = note.innerHTML;
+  var TG   = 'https://t.me/alexeykalinin039';
+
+  function say(text, cls){
+    note.textContent = text;
+    note.className = 'note' + (cls ? ' ' + cls : '');
+  }
+
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    var d = {
+      name:    form.name.value.trim(),
+      contact: form.contact.value.trim(),
+      date:    form.date.value.trim(),
+      message: form.message.value.trim(),
+      company: form.company.value,          /* ловушка для роботов */
+      page:    location.href
+    };
+    if(!d.name || !d.contact){
+      say('Заполните имя и контакт, чтобы я знал, куда ответить.', 'is-err');
+      return;
+    }
+    if(!FORM_URL){
+      say('Форма ещё не подключена. Напишите, пожалуйста, в телеграм.', 'is-err');
+      window.open(TG, '_blank', 'noopener');
+      return;
+    }
+    form.classList.add('is-sending');
+    say('Отправляю…');
+    fetch(FORM_URL, {
+      method: 'POST',
+      /* text/plain — чтобы браузер не делал лишний предварительный запрос */
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify(d)
+    })
+    .then(function(r){ if(!r.ok) throw new Error(r.status); return r.json(); })
+    .then(function(r){
+      if(!r || !r.ok) throw new Error('bad');
+      form.reset();
+      say('Заявка ушла. Отвечу в течение дня.', 'is-ok');
+    })
+    .catch(function(){
+      say('Не получилось отправить. Напишите, пожалуйста, в телеграм.', 'is-err');
+      window.open(TG, '_blank', 'noopener');
+    })
+    .finally(function(){
+      form.classList.remove('is-sending');
+      window.setTimeout(function(){
+        if(note.className !== 'note'){ note.className = 'note'; note.innerHTML = base; }
+      }, 9000);
+    });
+  });
 })();
 </script>
 </body>
