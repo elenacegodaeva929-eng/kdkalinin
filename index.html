@@ -5,6 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Алексей Калинин — ведущий мероприятий, Калининград</title>
 <link rel="canonical" href="https://kdkalinin.ru/">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="512x512" href="img/icon-512.png">
+  <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+  <meta property="og:image" content="https://kdkalinin.ru/img/07-00.webp">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://kdkalinin.ru/">
 <meta property="og:title" content="Алексей Калинин — ведущий мероприятий">
@@ -209,8 +214,9 @@ p{margin:0 0 var(--sp-3);max-width:64ch}
       rgba(11,11,13,.3) 66%, rgba(11,11,13,.72) 84%, rgba(11,11,13,.92) 100%);
   }
   /* текст прижат к низу, чтобы фигура дышала сверху */
-  .hero-inner{padding-top:0;padding-bottom:var(--sp-6)}
-  .hero-foot{margin-top:var(--sp-6);gap:var(--sp-4)}
+  .hero-inner{padding-top:0;padding-bottom:var(--sp-2)}
+  .hero h1{font-size:clamp(42px,12.4vw,86px);letter-spacing:.005em}
+  .hero-foot{margin-top:var(--sp-4);gap:var(--sp-4)}
   .hero .eyebrow{margin-bottom:var(--sp-3)}
   /* зерно крупнее, слабее и медленнее: на ретине мелкое зерно читается как рябь */
   .grainy::after{background-size:420px 420px;opacity:.08;animation-duration:2.2s}
@@ -514,9 +520,15 @@ p{margin:0 0 var(--sp-3);max-width:64ch}
 @media(min-width:1040px){.car-photo .car-track{grid-auto-columns:calc((100% - 32px) / 3);gap:16px}}
 
 /* ---------- видео ---------- */
-.v-main{position:relative;border-radius:18px;overflow:hidden;margin-top:var(--sp-8);text-decoration:none}
-.v-main>span:first-child{position:absolute;top:20px;left:0;right:0;max-width:none;text-align:center}
-.v-main.ph{padding:0}
+.v-main{display:block;position:relative;aspect-ratio:16/9;border-radius:18px;overflow:hidden;
+  margin-top:var(--sp-8);text-decoration:none;border:1px solid var(--line-2);background:var(--ink-2)}
+.v-main img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.02);
+  transition:transform .8s var(--ease),filter .7s var(--ease)}
+.hoverable .v-main:hover img{filter:grayscale(0) contrast(1);transform:scale(1.03)}
+.v-main::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(180deg, rgba(11,11,13,.3) 0%, rgba(11,11,13,.05) 42%, rgba(11,11,13,.62) 100%)}
+.v-cap{position:absolute;left:var(--sp-6);bottom:var(--sp-5);z-index:2;
+  font-size:14px;letter-spacing:.12em;text-transform:uppercase;color:var(--paper)}
 .v-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:var(--sp-4)}
 @media(min-width:720px){.v-grid{grid-template-columns:repeat(3,1fr);gap:14px}}
 .vcard{
@@ -526,8 +538,12 @@ p{margin:0 0 var(--sp-3);max-width:64ch}
 }
 .vcard:hover{border-color:var(--line);transform:translateY(-3px)}
 .vcard .frame{display:block;position:relative;aspect-ratio:16/9;overflow:hidden}
-.vcard .frame.ph{border:0;border-radius:0;font-size:9px;letter-spacing:.1em;padding:0}
-.vcard .frame img{width:100%;height:100%;object-fit:cover}
+.vcard .frame{background:var(--ink-2)}
+.vcard .frame img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.02);
+  transition:transform .8s var(--ease),filter .7s var(--ease)}
+.hoverable .vcard:hover .frame img{filter:grayscale(0) contrast(1);transform:scale(1.04)}
+.vcard .frame::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(180deg, rgba(11,11,13,.12) 0%, rgba(11,11,13,0) 45%, rgba(11,11,13,.4) 100%)}
 .vcard .cap{display:block;padding:11px 13px 13px;font-size:13px}
 .vcard .cap span{display:block;color:var(--muted);font-size:11px;letter-spacing:.1em;text-transform:uppercase;margin-top:3px}
 .play{
@@ -859,7 +875,7 @@ footer.site{
         </div>
         <div class="price reveal">
           <div class="what">Мероприятие под ключ</div>
-          <div class="incl">Концепция, команда, площадка, подрядчики, айдентика, меню, логистика, координация. Без ведения</div>
+          <div class="incl">Организация целиком, кроме ведения</div>
           <div class="sum">10% от бюджета<small>без учёта гонорара ведущего, минимум 200 000 ₽</small></div>
         </div>
         <div class="price reveal">
@@ -1013,34 +1029,31 @@ footer.site{
     <div class="wrap">
       <p class="label reveal"><span class="n">07</span> Видео</p>
       <h2 class="reveal">Как это выглядит вживую</h2>
-      <a class="v-main ph r-wide reveal" data-video="https://rutube.ru/video/cfe276c816a9b1e27d7f403e06c98589/" data-d="1" href="https://rutube.ru/video/cfe276c816a9b1e27d7f403e06c98589/" target="_blank" rel="noopener" aria-label="Смотреть ролик">
-        <span>Проект «Игра начинается»</span>
-        <span class="play"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></span>
-      </a>
+      <a class="v-main reveal" data-video="https://rutube.ru/video/6f8456f13892ab71b213f7137a195070/" data-d="1" href="https://rutube.ru/video/6f8456f13892ab71b213f7137a195070/" target="_blank" rel="noopener" aria-label="Промо-визитка: смотреть ролик">
+          <img src="img/07-00.webp" alt="Алексей Калинин, промо-визитка" loading="lazy">
+          <span class="play"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></span>
+          <span class="v-cap">Промо-визитка</span>
+        </a>
       <div class="v-grid">
-        <a class="vcard reveal" data-video="https://rutube.ru/video/8b8d46a04e0cea56ee00057b9d5dcf63/" data-d="1" href="https://rutube.ru/video/8b8d46a04e0cea56ee00057b9d5dcf63/" target="_blank" rel="noopener" aria-label="Свадьба: смотреть видео">
-          <span class="frame ph"><span class="play"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></span></span>
-          <span class="cap">Свадьба</span>
+        <a class="vcard reveal" data-video="https://rutube.ru/video/cfe276c816a9b1e27d7f403e06c98589/" data-d="1" href="https://rutube.ru/video/cfe276c816a9b1e27d7f403e06c98589/" target="_blank" rel="noopener" aria-label="Шерлок Холмс. День рождения: смотреть видео">
+          <span class="frame"><img src="img/07-01.webp" alt="" loading="lazy"><span class="play"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></span></span>
+          <span class="cap">Шерлок Холмс. День рождения<span>под ключ</span></span>
         </a>
-        <a class="vcard reveal" data-video="https://rutube.ru/video/6f8456f13892ab71b213f7137a195070/" data-d="2" href="https://rutube.ru/video/6f8456f13892ab71b213f7137a195070/" target="_blank" rel="noopener" aria-label="Мероприятие: смотреть видео">
-          <span class="frame ph"><span class="play"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></span></span>
-          <span class="cap">Мероприятие</span>
+        <a class="vcard reveal" data-video="https://rutube.ru/video/8b8d46a04e0cea56ee00057b9d5dcf63/" data-d="2" href="https://rutube.ru/video/8b8d46a04e0cea56ee00057b9d5dcf63/" target="_blank" rel="noopener" aria-label="Выпускной: смотреть видео">
+          <span class="frame"><img src="img/07-02.webp" alt="" loading="lazy"><span class="play"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></span></span>
+          <span class="cap">Выпускной<span>промо</span></span>
         </a>
-        <a class="vcard reveal" data-video="https://rutube.ru/video/ebf69c2a1c7c3a0e1332024cd152f8ac/" data-d="3" href="https://rutube.ru/video/ebf69c2a1c7c3a0e1332024cd152f8ac/" target="_blank" rel="noopener" aria-label="Мероприятие: смотреть видео">
-          <span class="frame ph"><span class="play"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></span></span>
-          <span class="cap">Мероприятие</span>
+        <a class="vcard reveal" data-video="https://rutube.ru/video/347853804883ed17f4a810f8df0ee0ed/?p=32deqkGZ7LP8afjgady9XQ" data-d="3" href="https://rutube.ru/video/347853804883ed17f4a810f8df0ee0ed/?p=32deqkGZ7LP8afjgady9XQ" target="_blank" rel="noopener" aria-label="Свадьба. Интервью с гостями: смотреть видео">
+          <span class="frame"><img src="img/07-03.webp" alt="" loading="lazy"><span class="play"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></span></span>
+          <span class="cap">Свадьба. Интервью с гостями<span>SDE</span></span>
         </a>
-        <a class="vcard reveal" data-video="https://rutube.ru/video/cfe276c816a9b1e27d7f403e06c98589/" data-d="1" href="https://rutube.ru/video/cfe276c816a9b1e27d7f403e06c98589/" target="_blank" rel="noopener" aria-label="Проект под ключ: смотреть видео">
-          <span class="frame ph"><span class="play"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></span></span>
-          <span class="cap">Проект под ключ</span>
+        <a class="vcard reveal" data-video="https://rutube.ru/video/acd9deabc97415036a58f5d16e4f1648/" data-d="1" href="https://rutube.ru/video/acd9deabc97415036a58f5d16e4f1648/" target="_blank" rel="noopener" aria-label="Выездная церемония: смотреть видео">
+          <span class="frame"><img src="img/07-04.webp" alt="" loading="lazy"><span class="play"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></span></span>
+          <span class="cap">Выездная церемония<span>SDE</span></span>
         </a>
-        <a class="vcard reveal" data-video="https://rutube.ru/video/private/347853804883ed17f4a810f8df0ee0ed/?p=32deqkGZ7LP8afjgady9XQ" data-d="2" href="https://rutube.ru/video/private/347853804883ed17f4a810f8df0ee0ed/?p=32deqkGZ7LP8afjgady9XQ" target="_blank" rel="noopener" aria-label="Мероприятие: смотреть видео">
-          <span class="frame ph"><span class="play"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></span></span>
-          <span class="cap">Мероприятие</span>
-        </a>
-        <a class="vcard reveal" data-video="https://r2be.ru/ELw6JkQ" data-d="3" href="https://r2be.ru/ELw6JkQ" target="_blank" rel="noopener" aria-label="Мероприятие: смотреть видео">
-          <span class="frame ph"><span class="play"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></span></span>
-          <span class="cap">Мероприятие</span>
+        <a class="vcard reveal" data-video="https://rutube.ru/video/ebf69c2a1c7c3a0e1332024cd152f8ac/" data-d="2" href="https://rutube.ru/video/ebf69c2a1c7c3a0e1332024cd152f8ac/" target="_blank" rel="noopener" aria-label="Интервью с гостями: смотреть видео">
+          <span class="frame"><img src="img/07-05.webp" alt="" loading="lazy"><span class="play"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></span></span>
+          <span class="cap">Интервью с гостями<span>Калининград</span></span>
         </a>
       </div>
     </div>
