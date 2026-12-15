@@ -409,16 +409,16 @@ p{margin:0 0 var(--sp-3);max-width:64ch}
 @media(min-width:1000px){.logos{grid-template-columns:repeat(4,1fr)}}
 .logo{
   display:flex;align-items:center;justify-content:center;min-height:92px;padding:16px 20px;
-  border:1px solid rgba(242,239,233,.12);border-radius:16px;
-  background:rgba(242,239,233,.62);
+  border:1px solid rgba(242,239,233,.09);border-radius:16px;
+  background:rgba(242,239,233,.1);
   animation:levitate 7s ease-in-out infinite;animation-delay:var(--d,0s);
   transition:background-color .4s var(--ease),box-shadow .4s var(--ease);
 }
 .logo img{max-width:100%;max-height:60px;width:auto;height:auto;object-fit:contain;
   transition:filter .45s var(--ease),opacity .45s var(--ease)}
 .logo img[data-tile]{max-height:54px;border-radius:4px}
-.logo img{opacity:.9}
-.hoverable .logo:hover{background:rgba(242,239,233,.94);box-shadow:0 14px 34px rgba(0,0,0,.45)}
+.logo img{opacity:.82}
+.hoverable .logo:hover{background:rgba(242,239,233,.16);border-color:rgba(242,239,233,.2)}
 .hoverable .logo:hover img{opacity:1}
 /* плашки без файла логотипа: название набрано шрифтом сайта */
 .logo-txt{display:none;font-family:var(--display);font-weight:600;font-size:15px;letter-spacing:-.01em;
@@ -1536,7 +1536,7 @@ footer.site{
    (он заканчивается на /exec). Пока строка пустая, форма
    просто отправляет человека в телеграм.
    =========================================================== */
-var FORM_URL = "https://script.google.com/macros/s/AKfycbyrhd3yCqGE22FXFuDYnWJVsUvGO0Q4oOLu9-t3eMyervRvUHfdjCHmdf1EUggtdDacxQ/exec";
+var FORM_URL = "";
 
 (function(){
   var form = document.getElementById('lead');
