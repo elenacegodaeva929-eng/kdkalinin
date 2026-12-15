@@ -409,18 +409,17 @@ p{margin:0 0 var(--sp-3);max-width:64ch}
 @media(min-width:1000px){.logos{grid-template-columns:repeat(4,1fr)}}
 .logo{
   display:flex;align-items:center;justify-content:center;min-height:92px;padding:16px 20px;
-  border:1px solid rgba(242,239,233,.08);border-radius:16px;
-  background:rgba(242,239,233,.9);
+  border:1px solid rgba(242,239,233,.12);border-radius:16px;
+  background:rgba(242,239,233,.62);
   animation:levitate 7s ease-in-out infinite;animation-delay:var(--d,0s);
   transition:background-color .4s var(--ease),box-shadow .4s var(--ease);
 }
 .logo img{max-width:100%;max-height:60px;width:auto;height:auto;object-fit:contain;
   transition:filter .45s var(--ease),opacity .45s var(--ease)}
 .logo img[data-tile]{max-height:54px;border-radius:4px}
-/* на телефоне наведения нет, поэтому там логотипы сразу цветные */
-.hoverable .logo img{filter:grayscale(1) contrast(1.04);opacity:.74}
-.hoverable .logo:hover{background:#F7F5F0;box-shadow:0 14px 34px rgba(0,0,0,.4)}
-.hoverable .logo:hover img{filter:none;opacity:1}
+.logo img{opacity:.9}
+.hoverable .logo:hover{background:rgba(242,239,233,.94);box-shadow:0 14px 34px rgba(0,0,0,.45)}
+.hoverable .logo:hover img{opacity:1}
 /* плашки без файла логотипа: название набрано шрифтом сайта */
 .logo-txt{display:none;font-family:var(--display);font-weight:600;font-size:15px;letter-spacing:-.01em;
   line-height:1.2;text-align:center;color:#1A1A1C}
